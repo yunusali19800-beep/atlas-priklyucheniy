@@ -3,7 +3,7 @@
 /*spisok*/const FILES={
  "index.html": "sha256-YwA1dIx/z42RoEH+T9fWsczi6nPFPBDI/vBPs3zDyaU=",
  "math.js": "sha256-GC6xt2SAu5w7MOCVYETAvv95QOYpx4B1R/KGgG775MU=",
- "tech.js": "sha256-lEJpkIPY6r2T2kX+vBba1GtE4ZBD0dSLqNrrAg+CjCE=",
+ "tech.js": "sha256-+Ue3zHmaOiNoFTpVY5GswnIupOeAooUCfsr3nhvkbMo=",
  "lit.js": "sha256-VW5CCQjJUPFIebyzQtsyViU6rMj1Zbutt9wcePLhh9w=",
  "eng.js": "sha256-DLiyHLnpHmq/yo8sm6niwlkjJ8XU0BALQCNsWCTwid4=",
  "hist.js": "sha256-VkfMc4riqQbRWvK3xa/7LE+cpCjbJeMuAYr+4FP1zTA=",

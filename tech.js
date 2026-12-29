@@ -53,7 +53,7 @@ const HTML=`<style>
 /* плитки с приборами */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tiles button{border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:6px 4px 8px;font-size:15px;font-weight:700;line-height:1.15}
-.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.t3 button{font-size:13px;padding-inline:2px}.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles.t3 button{font-size:13px;padding-inline:2px}.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:350px){.tiles.t3 button{font-size:12px;padding-inline:0;letter-spacing:-.02em}}
 .tiles svg{display:block;height:52px;margin:0 auto 3px;width:100%}
 .sel{box-shadow:inset 0 0 0 4px var(--blue)!important;background:#e4f5fa!important}
 .list{display:grid;gap:8px}
