@@ -22,7 +22,7 @@ assert.deepEqual(await q.evaluate(()=>1),1);await c3.close();console.log('ок �
 assert.deepEqual((await g.evaluate(()=>JSON.parse(localStorage.getItem('atlas-eng')))).L.slice(0,2),[{i:0,s:{}},{i:9,s:{gear:[1,2]}}]);await c.close();console.log('ок код первой версии читается')}
 /* описание каждого острова на главном экране совпадает с самим островом */
 const W=eval(fs.readFileSync(path.join(ROOT,'index.html'),'utf8').match(/const W=(\[[\s\S]*?\]);\n/)[1]).filter(w=>w.file);
-{const L=[...fs.readFileSync(path.join(ROOT,'math.js'),'utf8').matchAll(/st:LESSON\d,sk:(\[[^\]]*\])/g)].map(m=>eval(m[1]));assert.deepEqual(W[0].sk,L);
+{const L=[...fs.readFileSync(path.join(ROOT,'math.js'),'utf8').matchAll(/st:LESSON\d+,sk:(\[[^\]]*\])/g)].map(m=>eval(m[1]));assert.deepEqual(W[0].sk,L);
 const c=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'}),g=await page(c);
 for(const w of W.slice(1)){await g.addScriptTag({url:w.file});assert.deepEqual(await g.evaluate(k=>Miry[k].info,w.k),{les:w.les,steps:w.steps,sk:w.sk},w.k)}
 /* полный прогресс всех островов: код, перенос, продолжение на последнем острове, переход по адресу */
