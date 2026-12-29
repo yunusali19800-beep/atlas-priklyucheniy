@@ -144,7 +144,7 @@ if(kind=='iskry')return Object.assign(p,{x:ox+N(182,218)*k,y:H-(28+a*0)*k-(any?M
 if(kind=='pesok')return Object.assign(p,{x:any?Math.random()*W:-10,y:N(H*.35,H),vx:N(50,130),vy:N(-6,6),r:N(.8,2),t:0,l:20,c:'255,241,207'});
 if(kind=='pux')return Object.assign(p,{x:any?Math.random()*W:-10,y:N(0,H*.9),vx:N(8,24),vy:N(-4,5),r:N(1.200,3),t:any?N(0,8):0,l:N(14,24),c:'255,255,255'});
 return Object.assign(p,{x:Math.random()*W,y:Math.random()*H,vx:N(-5,5),vy:N(-7,2),r:N(.8,2.400),t:any?N(0,6):0,l:N(6,11),c:'255,240,200'})};
-function seed(p){kind=p;parts=[];if(!calm)for(let i=0;i<(p=='pesok'?34:28);i++)parts.push(spawn({},true))}
+function seed(p){size();kind=p;parts=[];if(!calm)for(let i=0;i<(p=='pesok'?34:28);i++)parts.push(spawn({},true))}
 function burst(x,y,n){if(calm)return;for(let i=0;i<n;i++){const a=N(0,6.283),v=N(60,190);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-70,r:N(3,6),t:0,l:N(.6,1.100),c:pick(['255,196,56','217,43,87','122,212,238','255,250,241']),one:1,gr:320,a:a})}wake()}
 let was=0;
 function tick(t){raf=0;if(!zh||!zh.isConnected)return;if(document.hidden){return}
