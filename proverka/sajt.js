@@ -35,8 +35,10 @@ await c.close();console.log('ок острова:',W.map(w=>w.k).join(', '))}
 /* без интернета */
 const c=await b.newContext({viewport:{width:390,height:844}}),g=await page(c);await Promise.race([g.evaluate(async()=>{const r=await navigator.serviceWorker.ready;while(r.active.state!='activated')await new Promise(f=>setTimeout(f,50))}),new Promise((_,no)=>setTimeout(()=>no(Error('работа без интернета не включилась: запусти sobrat.py')),10000))]);
 await g.evaluate(([k,v])=>localStorage.setItem(k,v),[KEY,JSON.stringify(P)]);await c.setOffline(true);s.closeAllConnections();await g.reload();await g.waitForTimeout(300);assert.match(await g.innerText('#a-card'),/С возвращением/);assert(await g.evaluate(()=>document.fonts.load('700 17px Rubik','Я').then(f=>f.length)));
-await g.click('#a-go');await g.waitForSelector('#w');console.log('ок без интернета открывается игра и урок');await c.setOffline(false);
+await g.click('#a-go');await g.waitForSelector('#w');for(const w of W){await g.goto(url+'#atlas');await g.waitForSelector('#atlas:not([hidden])');await g.goto(url+'#'+w.hash);await g.waitForFunction(k=>Miry[k]&&!document.getElementById('world').hidden,w.k)}
+console.log('ок без интернета открываются все острова:',W.length);await c.setOffline(false);
 /* обновление: новая версия приходит сама, прогресс остаётся, урок не прерывается */
+await g.goto(url+'#atlas');await g.waitForSelector('#atlas:not([hidden])');await g.click('[data-w="0"]');await g.click('[data-l="1"]');await g.waitForSelector('#w');
 const upd=t=>{const f=path.join(tmp,'index.html');fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/<title>.*?<\/title>/,`<title>${t}</title>`));execFileSync('python3',[path.join(tmp,'sobrat.py')])};
 upd('Версия 2');await g.evaluate(()=>navigator.serviceWorker.getRegistration().then(r=>r.update()));await g.waitForTimeout(1000);assert.equal(await g.title(),'Атлас приключений','урок прерван обновлением');assert(await g.locator('#w').count());
 await g.goto('about:blank');await g.goto(url);await g.waitForFunction(()=>document.title=='Версия 2',null,{timeout:8000});assert.deepEqual((await get(g)).L,P.L);await g.waitForTimeout(500);assert.equal((await g.evaluate(()=>caches.keys())).length,1);console.log('ок обновление ставится само, прогресс на месте');
