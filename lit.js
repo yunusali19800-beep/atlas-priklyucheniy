@@ -221,7 +221,7 @@ const put=h=>{const s=$('scene');s.querySelector(':scope>svg')?.remove();s.inser
 const side=()=>`<g class="live">${CAT}</g><g class="${view.happy?'hop':'live l2'}">${(WHO[view.who]||WHO.mouse)(view.happy)}</g>`;
 /* чердак с сундуком */
 function attic(){const o=Math.min(1,view.open),bk=['#d92b57','#ffc438','#5cc3cd','#8fc96a','#f08a4b','#c79be0'];
-put(`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet"><path d="M-600-600h1600v900h-1600z" fill="#4c3568"/><g stroke="#432e5d" stroke-width="3">${Array.from({length:27},(_,i)=>`<path d="M${-600+i*60}-600v840"/>`).join('')}</g>
+put(`<svg data-m="cherdak" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet"><path d="M-600-600h1600v900h-1600z" fill="#4c3568"/><g stroke="#432e5d" stroke-width="3">${Array.from({length:27},(_,i)=>`<path d="M${-600+i*60}-600v840"/>`).join('')}</g>
 <circle cx="200" cy="62" r="46" fill="#7a4326"/><circle cx="200" cy="62" r="38" fill="#2b2350"/><circle cx="214" cy="52" r="13" fill="#ffe9a8"/><g fill="#fff"><circle cx="180" cy="46" r="1.800"/><circle cx="188" cy="76" r="1.500"/><circle cx="222" cy="82" r="1.800"/></g><path d="M198 24h4v76h-4zM162 60h76v4h-76z" fill="#7a4326"/>
 <path d="M-600 96h720v8h-720zM280 74h720v8h-720z" fill="#7a4326"/>${[...Array(9)].map((_,i)=>`<rect x="${-14+i*13}" y="${64+(i*7)%11}" width="11" height="${32-(i*7)%11}" rx="2" fill="${bk[i%6]}"/>`).join('')}${[...Array(9)].map((_,i)=>`<rect x="${290+i*13}" y="${42+(i*5)%9}" width="11" height="${32-(i*5)%9}" rx="2" fill="${bk[(i+3)%6]}"/>`).join('')}
 ${side()}<path d="M-600 230h1600v80h-1600z" fill="#8a5636"/><path d="M-600 230h1600v7h-1600z" fill="#b0744a"/>
@@ -230,7 +230,7 @@ ${o?`<ellipse cx="200" cy="184" rx="${50*o}" ry="${14*o+4}" fill="#ffe28f" opaci
 <path d="M144 184h112v58q0 6-6 6h-100q-6 0-6-6z" fill="#a5623a"/><path d="M228 184h28v58q0 6-6 6h-22z" fill="#7d4526"/><path d="M160 184h10v64h-10zM230 184h10v64h-10z" fill="#ffc438"/><rect x="190" y="194" width="20" height="22" rx="4" fill="#ffc438"/><circle cx="200" cy="203" r="3.500" fill="#5d3017"/></svg>`)}
 /* деревня у реки, в середине туесок */
 function village(){const f=view.fill||['g','g','g','y'];
-put(`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet"><path d="M-600-600h1600v900h-1600z" fill="#7cc8e4"/><path d="M-600 40h1600v200h-1600z" fill="#ffeab8" opacity=".55"/><circle cx="196" cy="48" r="22" fill="#ffc438"/>
+put(`<svg data-m="derevnya" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="dn" x2="0" y2="1"><stop stop-color="#ffeab8" stop-opacity="0"/><stop offset=".7" stop-color="#ffeab8" stop-opacity=".75"/></linearGradient></defs><path d="M-600-600h1600v900h-1600z" fill="#7cc8e4"/><path d="M-600-60h1600v300h-1600z" fill="url(#dn)"/><circle cx="196" cy="48" r="22" fill="#ffc438"/>
 <path d="M-600 150q140-70 300-20q130-60 300 4q110-60 220-6q130-60 270 8q150-60 510 0v120h-1600z" fill="#5f9f8c"/><path d="M-600 168h1600v40h-1600z" fill="#4aa3c7"/><path d="M130 178q14-6 28 0t28 0t28 0M226 192q14-6 28 0t28 0" fill="none" stroke="#c4e9f5" stroke-width="3" stroke-linecap="round"/><path d="M-600 200q300-26 640-6q180-14 360 0q300-24 600 6v110h-1600z" fill="#6fb85c"/>
 <path d="M176 128l26-20 26 20v34h-52z" fill="#a5623a"/><path d="M170 132l32-28 32 28z" fill="#6b3a24"/><rect x="194" y="138" width="16" height="13" fill="#ffe28f"/><g fill="#2f7d54"><path d="M142 164l14-46 14 46zM240 164l12-38 12 38z"/></g>
 ${side()}<path d="M-600 234h1600v70h-1600z" fill="#b5764a"/><path d="M-600 234h1600v7h-1600z" fill="#d79a68"/>

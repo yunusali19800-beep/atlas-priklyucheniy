@@ -139,10 +139,12 @@ paint(){document.querySelectorAll('.z-btn').forEach(b=>{b.classList.toggle('off'
 button(b){b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h4l5 4.500v-14l-5 4.500z" fill="currentColor"/><g class="z-on"><path d="M16.500 9q2 3 0 6M19.500 6.500q3.500 5.500 0 11"/></g><path class="z-off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg>';b.addEventListener('click',()=>Z.flip());Z.paint()}};
 document.addEventListener('visibilitychange',()=>Z.hush(document.hidden));
 return Z})();
+/* живая сцена: scena.js */
 /* сюда каждый предмет кладёт свой мир: Miry.<ключ>={mount(корень,{data,go,exit}),unmount(),data(),info}.
    Прогресс мира: {c:урок или -1, L:[{i:шаг, s:{умение:[с первой попытки, всего]}, d:1 если пройден}]} */
 const Miry={};
 </script>
+<script src="scena.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -218,9 +220,9 @@ await enter(w,go);z.className='out';await wait(300);z.className='';busy=false;if
 
 /* ---------- вход в мир и выход ---------- */
 const load=w=>Miry[w.k]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=w.file;s.onload=()=>Miry[w.k]?ok():no();s.onerror=()=>{s.remove();no()};document.head.append(s)});
-async function enter(w,go){try{await load(w);world=Miry[w.k];here=w;kept.gde=w.k;try{localStorage.setItem('atlas-gde',w.k)}catch{}$('atlas').hidden=true;$('world').hidden=false;Zvuk.sea(false);world.mount($('world'),{data:kept[w.k],go,exit:()=>{location.hash='atlas'}});if(location.hash!='#'+w.hash)location.hash=w.hash}
+async function enter(w,go){try{await load(w);world=Miry[w.k];here=w;kept.gde=w.k;try{localStorage.setItem('atlas-gde',w.k)}catch{}$('atlas').hidden=true;$('world').hidden=false;Zvuk.sea(false);world.mount($('world'),{data:kept[w.k],go,exit:()=>{location.hash='atlas'}});window.Scena?.mount($('world'));if(location.hash!='#'+w.hash)location.hash=w.hash}
 catch(e){console.error(e);world=null;leave();at=W.indexOf(w);place(at,true);card('Остров не загрузился','Проверь интернет и попробуй ещё раз. Прогресс на месте.','Ещё раз',()=>sail(W.indexOf(w),go))}}
-function leave(){if(world){kept[here.k]=world.data();world.unmount();world=null}$('world').hidden=true;$('world').replaceChildren();$('atlas').hidden=false;home();road();place(at,true);if(Zvuk.on)Zvuk.sea(true)}
+function leave(){if(world){kept[here.k]=world.data();world.unmount();window.Scena?.unmount();world=null}$('world').hidden=true;$('world').replaceChildren();$('atlas').hidden=false;home();road();place(at,true);if(Zvuk.on)Zvuk.sea(true)}
 const sync=()=>{if(busy)return;const w=W.find(w=>w.file&&'#'+w.hash==location.hash);if(w&&w!=(world&&here)){if(world)leave();enter(w)}else if(!w&&world)leave()};addEventListener('hashchange',sync);
 
 /* ---------- код прогресса: 5 бит на знак, в конце 2 знака проверки ----------
