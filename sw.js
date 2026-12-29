@@ -1,7 +1,7 @@
 /* Работа без интернета. Список FILES пишет sobrat.py, руками его не менять.
    У каждого файла отпечаток: если сайт отдал не ту версию, обновление не ставится и повторится позже. */
 /*spisok*/const FILES={
- "index.html": "sha256-YzCShXo49bnCqq1bfKVBUzrQTr8tbH9jMS7RvbnNCoM=",
+ "index.html": "sha256-KpXawbl0x79u45j6actvmWq+4Y6LHXI7mzmW32SUaWk=",
  "math.js": "sha256-GC6xt2SAu5w7MOCVYETAvv95QOYpx4B1R/KGgG775MU=",
  "manifest.webmanifest": "sha256-VgNEoQOJhGBBjZBsh/zpH9iL2vFRgS90+zgG7OWo35I=",
  "shrift/rubik-cyrillic-wght-normal.woff2": "sha256-NfALCRPnB4ILMkzxbgikNiOBXXeiiafP+tNGJuN0ASY=",

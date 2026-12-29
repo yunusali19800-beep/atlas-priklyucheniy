@@ -1,5 +1,5 @@
 /* Перенос прогресса, работа без интернета, обновление. node proverka/sajt.js [папка для снимков] */
-const {chromium,devices}=require('playwright'),assert=require('assert'),fs=require('fs'),os=require('os'),path=require('path'),{execFileSync}=require('child_process'),{start}=require('./server');const SHOTS=process.argv[2],ROOT=path.join(__dirname,'..');
+const {chromium,devices}=require('playwright'),assert=require('assert'),fs=require('fs'),os=require('os'),path=require('path'),{execFileSync}=require('child_process'),{start}=require('./server');const SHOTS=process.argv[2],ROOT=process.env.ATLAS||path.join(__dirname,'..');
 const KEY='math6-otnosheniya',P={c:1,L:[{i:15,s:{mix:[3,4],eq:[1,1],red:[40,80],part:[2,5]},d:1},{i:7,s:{frac:[1,2]}}]};
 (async()=>{const b=await chromium.launch(),errs=[],tmp=fs.mkdtempSync(path.join(os.tmpdir(),'atlas-'));for(const f of fs.readdirSync(ROOT))if(!['.git','proverka'].includes(f))fs.cpSync(path.join(ROOT,f),path.join(tmp,f),{recursive:true});
 const {s,url}=await start(tmp);const page=async(c,seed)=>{const g=await c.newPage();g.on('pageerror',e=>errs.push(String(e)));await g.goto(url);if(seed){await g.evaluate(([k,v])=>localStorage.setItem(k,v),seed);await g.reload()}return g};
@@ -17,10 +17,23 @@ if(SHOTS)await q.screenshot({path:`${SHOTS}/${name}_gotovo.png`});assert.match(a
 {const c=await b.newContext({serviceWorkers:'block'}),g=await page(c,[KEY,JSON.stringify({c:-1,L:[{i:3,s:{}},{i:12,s:{ratio:[1,1]}}]})]);await g.click('#a-tel');await put(g,code);const r=await get(g);assert.equal(r.L[0].d,1);assert.equal(r.L[1].i,12);await c.close();
 const c3=await b.newContext({serviceWorkers:'block'}),q=await page(c3,['lavka-otnosheniya-1',JSON.stringify({i:15,s:{mix:[2,2]}})]);await q.click('#a-tel');const old=await q.inputValue('#d-code');assert(old);await q.click('#d-x');await q.click('[data-w="0"]');await q.waitForSelector('.stop.done');
 assert.deepEqual(await q.evaluate(()=>1),1);await c3.close();console.log('ок прежний прогресс не теряется, старый ключ читается')}
-/* порядок умений в коде совпадает с уроками */
-{const L=[...fs.readFileSync(path.join(ROOT,'math.js'),'utf8').matchAll(/st:LESSON\d,sk:(\[[^\]]*\])/g)].map(m=>m[1]).join(',');assert(fs.readFileSync(path.join(ROOT,'index.html'),'utf8').includes(`sk:[${L}]`))}
+/* описание каждого острова на главном экране совпадает с самим островом */
+const W=eval(fs.readFileSync(path.join(ROOT,'index.html'),'utf8').match(/const W=(\[[\s\S]*?\]);\n/)[1]).filter(w=>w.file);
+{const L=[...fs.readFileSync(path.join(ROOT,'math.js'),'utf8').matchAll(/st:LESSON\d,sk:(\[[^\]]*\])/g)].map(m=>eval(m[1]));assert.deepEqual(W[0].sk,L);
+const c=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'}),g=await page(c);
+for(const w of W.slice(1)){await g.addScriptTag({url:w.file});assert.deepEqual(await g.evaluate(k=>Miry[k].info,w.k),{les:w.les,steps:w.steps,sk:w.sk},w.k)}
+/* полный прогресс всех островов: код, перенос, продолжение на последнем острове, переход по адресу */
+const full=w=>({c:-1,L:w.steps.map((n,j)=>({i:n-1,s:Object.fromEntries(w.sk[j].map(k=>[k,[2,3]])),d:1}))});
+await g.evaluate(a=>a.forEach(([k,v])=>localStorage.setItem(k,v)),W.map(w=>[w.key,JSON.stringify(full(w))]));await g.reload();assert.match(await g.innerText('#a-card'),/Все открытые уроки пройдены/);await g.click('#a-tel');const all=await g.inputValue('#d-code');console.log('код всех островов, знаков:',all.length);
+await g.evaluate(()=>localStorage.clear());await g.reload();await g.click('#a-tel');assert.match(await put(g,all),/Готово/);for(const w of W)assert.deepEqual(await g.evaluate(k=>JSON.parse(localStorage.getItem(k)),w.key),full(w));
+await g.evaluate(()=>localStorage.clear());await g.reload();
+for(const w of W){await g.evaluate(([k,v])=>localStorage.setItem(k,v),[w.key,JSON.stringify({c:0,L:[{i:0,s:{}},{i:0,s:{}}]})])}
+for(const w of W){await g.goto(url+'#'+w.hash);await g.waitForFunction(k=>Miry[k]&&!document.getElementById('world').hidden&&document.getElementById('world').children.length,w.k);await g.waitForTimeout(150);assert.equal(await g.evaluate(()=>localStorage.getItem('atlas-gde')),w.k);
+await g.goto(url+'#atlas');await g.waitForSelector('#atlas:not([hidden])');
+await g.evaluate(([k,v])=>localStorage.setItem(k,v),[w.key,JSON.stringify({c:0,L:[{i:2,s:{}}]})]);await g.reload();assert((await g.innerText('#a-card')).includes(`${w.s}, урок «${w.les[0]}», шаг 3 из`),await g.innerText('#a-card'));await g.click('#a-go');await g.waitForFunction(()=>!document.getElementById('world').hidden);assert.equal(await g.evaluate(()=>location.hash),'#'+w.hash);await g.goto(url+'#atlas');await g.waitForSelector('#atlas:not([hidden])')}
+await c.close();console.log('ок острова:',W.map(w=>w.k).join(', '))}
 /* без интернета */
-const c=await b.newContext({viewport:{width:390,height:844}}),g=await page(c);await g.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return r?.active?.state=='activated'});
+const c=await b.newContext({viewport:{width:390,height:844}}),g=await page(c);await Promise.race([g.evaluate(async()=>{const r=await navigator.serviceWorker.ready;while(r.active.state!='activated')await new Promise(f=>setTimeout(f,50))}),new Promise((_,no)=>setTimeout(()=>no(Error('работа без интернета не включилась: запусти sobrat.py')),10000))]);
 await g.evaluate(([k,v])=>localStorage.setItem(k,v),[KEY,JSON.stringify(P)]);await c.setOffline(true);s.closeAllConnections();await g.reload();await g.waitForTimeout(300);assert.match(await g.innerText('#a-card'),/С возвращением/);assert(await g.evaluate(()=>document.fonts.load('700 17px Rubik','Я').then(f=>f.length)));
 await g.click('#a-go');await g.waitForSelector('#w');console.log('ок без интернета открывается игра и урок');await c.setOffline(false);
 /* обновление: новая версия приходит сама, прогресс остаётся, урок не прерывается */
