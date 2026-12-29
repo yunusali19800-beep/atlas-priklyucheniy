@@ -1,5 +1,5 @@
-/* Проходит оба урока литературы верными и неверными ответами. node proverka/lit.js [папка для снимков] */
-const {chromium}=require('playwright'),assert=require('assert'),path=require('path'),{start}=require('./server');const SHOTS=process.argv[2];
+/* Проходит все уроки литературы верными и неверными ответами. node proverka/lit.js [папка для снимков] [номера уроков с нуля, через запятую] */
+const {chromium}=require('playwright'),assert=require('assert'),path=require('path'),{start}=require('./server');const SHOTS=process.argv[2]||'',ONLY=process.argv[3]?process.argv[3].split(',').map(Number):[0,1,2,3];
 (async()=>{const {s,url}=await start(path.join(__dirname,'..')),b=await chromium.launch(),errs=[],seen=new Set();
 async function run(w,h,wrong,les,shots){const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',serviceWorkers:'block'}),g=await c.newPage(),n=`${w}x${h} урок ${les+1} ${wrong?'с ошибками':'без ошибок'}`;
 g.on('pageerror',e=>errs.push(n+': '+e));
@@ -15,12 +15,14 @@ if(T.t=='rule'){for(let i=0;i<4;i++)await click('Ещё пример');return cl
 if(T.t=='mus'){if(wrong)for(const i of [0,1]){await $(`[data-o="${i}"]`).click();await bad()}await $('[data-o="no"]').click()}
 if(T.t=='swap')for(const p of T.p.filter(p=>p.o)){const o=v=>$('.opts button').filter({hasText:new RegExp('^'+v.toLowerCase()+'$')});if(wrong)for(const v of p.w){await o(v).click();await bad()}await o(p.n).click()}
 if(T.t=='sort'){let q=[...T.w],first=wrong;while(q.length){const c=q[0];if(first){first=false;for(let i=0;i<T.w.length;i++){const c=q[0];await $(`[data-p="${(c[2]+1)%T.n}"]`).click();await bad();q.push(q.shift())}continue}await $(`[data-p="${c[2]}"]`).click();q.shift()}}
-if(T.t=='match')for(const c of T.w){const i=T.d.findIndex(d=>d[0]==c[0]);if(wrong){const j=T.d.findIndex(d=>!T.w.some(x=>x[0]==d[0]));await $(`[data-d="${j}"]`).click();await bad()}await $(`[data-d="${i}"]`).click()}
+if(T.t=='match')for(const c of T.w){const i=T.d.findIndex(d=>d[0]==c[0]);if(wrong)for(const j of T.d.keys())if(j!=i&&await $(`[data-d="${j}"]`).isEnabled()){await $(`[data-d="${j}"]`).click();await bad()}await $(`[data-d="${i}"]`).click()}
 if(T.t=='find'){const ok=T.s.map((w,i)=>w[1]?i:-1).filter(i=>i>=0);assert.equal(ok.length,T.n,n);if(wrong){for(const i of T.s.keys())if(!ok.includes(i)){await $(`[data-i="${i}"]`).click();await click('Проверить');await bad();if(T.n>1)await $(`[data-i="${i}"]`).click()}if(T.n>1){await $(`[data-i="${ok[0]}"]`).click();await click('Проверить');await bad();await $(`[data-i="${ok[0]}"]`).click()}}for(const i of ok)await $(`[data-i="${i}"]`).click();await click('Проверить')}
 if(T.t=='multi'){const ok=T.o.map((o,i)=>o[1]?i:-1).filter(i=>i>=0);assert.equal(ok.length,T.n,n);if(wrong){for(const i of T.o.keys())if(!ok.includes(i)){await $(`[data-o="${i}"]`).click();await click('Проверить');await bad();if(T.n>1)await $(`[data-o="${i}"]`).click()}}for(const i of ok)await $(`[data-o="${i}"]`).click();await click('Проверить')}
 if(T.t=='order'){if(wrong){for(const e of [...T.e].reverse())await $(`[data-e="${e}"]`).click();await click('Проверить');await bad()}for(const e of T.e)await $(`[data-e="${e}"]`).click();await click('Проверить')}
 if(T.t=='fill'){if(wrong){await click('ягоды');await click('траву');await click('Закрыть');await bad();await click('всё');await click('траву');await click('Закрыть');await bad();await click('ягоды');await click('Закрыть');await bad();await click('всё')}for(let i=0;i<3;i++)await click('траву');await click('ягоды');await click('Закрыть')}
-if(T.t=='under'){await click('Поднять');const o=v=>$('.opts button').filter({hasText:v});if(wrong)for(let i=0;i<3;i++){if((await $(`[data-o="${i}"]`).innerText())==T.a)continue;await $(`[data-o="${i}"]`).click();await bad()}await fits();if(shots&&SHOTS)await g.screenshot({path:`${SHOTS}/${w}_${les}_${String(k).padStart(2,0)}under2.png`});await o(T.a).click()}
+if(T.t=='coin')for(const i of [0,1,2])await $(`[data-m="${i}"]`).click();
+if(T.t=='box'){for(const i of [0,1,2,3])await $(`[data-v="${i}"]`).click();const o=v=>$('#qs button').filter({hasText:v});if(wrong)for(const v of ['Мама','Дядя']){await o(v).click();await bad()}await fits();if(shots&&SHOTS)await g.screenshot({path:`${SHOTS}/${w}_${les}_box2.png`});await o('Учительница').click()}
+if(T.t=='under'){await $('#w .go').click();const o=v=>$('.opts button').filter({hasText:v});if(wrong)for(let i=0;i<3;i++){if((await $(`[data-o="${i}"]`).innerText()).replace(/\u00a0/g,' ')==T.a)continue;await $(`[data-o="${i}"]`).click();await bad()}await fits();if(shots&&SHOTS)await g.screenshot({path:`${SHOTS}/${w}_${les}_${String(k).padStart(2,0)}under2.png`});await o(T.a).click()}
 await good();if(shots&&SHOTS&&k%3==0)await g.screenshot({path:`${SHOTS}/${w}_${les}_${String(k).padStart(2,0)}${T.t}_ok.png`});await fits();await click('Дальше')}
 for(;;){assert(++k<40);const T=await T_();seen.add(JSON.stringify(T.p||T.s||T.x||T.h));await fits();
 if(shots&&SHOTS)await g.screenshot({path:`${SHOTS}/${w}_${les}_${String(k).padStart(2,0)}${T.t}.png`});
@@ -31,8 +33,8 @@ assert.equal(k,info.steps[les]);assert.equal(A.L[les].d,1);assert.equal(A.L[les]
 assert.deepEqual(Object.keys(A.L[les].s).sort(),[...info.sk[les]].sort(),n+': умения');
 const sum=Object.values(A.L[les].s).reduce((s,x)=>[s[0]+x[0],s[1]+x[1]],[0,0]);assert.equal(sum[1],9);assert.equal(sum[0],wrong?0:9,n+': счёт');
 if(wrong)for(const _ of info.sk[les]){if(!await $('#panel .go').filter({hasText:'Потренировать'}).count())break;await click('Потренировать');for(let i=0;i<3;i++){await fits();const T=await T_();assert.notEqual(T.t,'end');const w0=wrong;wrong=false;await step(T);wrong=w0}assert.equal((await T_()).t,'end')}
-await click('На карту');assert.equal(await $('[data-l]').count(),2);await $('#map').click();await $('#atlas').waitFor({state:'visible'});
+await click('На карту');assert.equal(await $('[data-l]').count(),info.les.length);await $('#map').click();await $('#atlas').waitFor({state:'visible'});
 await c.close();console.log('ок',n,k,'экранов')}
-for(const [w,h] of [[390,844],[360,640],[720,900],[1100,700]])for(const les of [0,1])for(const wrong of [false,true])await run(w,h,wrong,les,!wrong);
-for(let i=0;i<16;i++)await run(390,664,i%4<2,i%2);
+for(const [w,h] of [[390,844],[320,568],[360,640],[720,900],[1100,700]])for(const les of ONLY)for(const wrong of [false,true])await run(w,h,wrong,les,!wrong);
+for(let i=0;i<4;i++)for(const les of ONLY)await run(390,664,i%2==0,les);
 assert.deepEqual(errs,[]);console.log('Все уроки пройдены, разных экранов:',seen.size);await b.close();s.close()})().catch(e=>{console.error(e);process.exit(1)});
