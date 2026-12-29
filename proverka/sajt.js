@@ -17,6 +17,9 @@ if(SHOTS)await q.screenshot({path:`${SHOTS}/${name}_gotovo.png`});assert.match(a
 {const c=await b.newContext({serviceWorkers:'block'}),g=await page(c,[KEY,JSON.stringify({c:-1,L:[{i:3,s:{}},{i:12,s:{ratio:[1,1]}}]})]);await g.click('#a-tel');await put(g,code);const r=await get(g);assert.equal(r.L[0].d,1);assert.equal(r.L[1].i,12);await c.close();
 const c3=await b.newContext({serviceWorkers:'block'}),q=await page(c3,['lavka-otnosheniya-1',JSON.stringify({i:15,s:{mix:[2,2]}})]);await q.click('#a-tel');const old=await q.inputValue('#d-code');assert(old);await q.click('#d-x');await q.click('[data-w="0"]');await q.waitForSelector('.stop.done');
 assert.deepEqual(await q.evaluate(()=>1),1);await c3.close();console.log('ок прежний прогресс не теряется, старый ключ читается')}
+/* код прежней записи, выданный первой версией сайта, читается и сейчас */
+{const c=await b.newContext({serviceWorkers:'block'}),g=await page(c);await g.click('#a-tel');assert.match(await put(g,'48KX-0S08-BZRH-9S88-G000-0000-2H00-4J0H-0000-000V-5'),/Готово/);const r=await get(g);assert.equal(r.L[0].d,1);assert.deepEqual(r.L[0].s,{mix:[3,4],eq:[1,1],red:[15,31],part:[2,5]});assert.deepEqual(r.L[1],{i:7,s:{frac:[1,2]}});
+assert.deepEqual((await g.evaluate(()=>JSON.parse(localStorage.getItem('atlas-eng')))).L.slice(0,2),[{i:0,s:{}},{i:9,s:{gear:[1,2]}}]);await c.close();console.log('ок код первой версии читается')}
 /* описание каждого острова на главном экране совпадает с самим островом */
 const W=eval(fs.readFileSync(path.join(ROOT,'index.html'),'utf8').match(/const W=(\[[\s\S]*?\]);\n/)[1]).filter(w=>w.file);
 {const L=[...fs.readFileSync(path.join(ROOT,'math.js'),'utf8').matchAll(/st:LESSON\d,sk:(\[[^\]]*\])/g)].map(m=>eval(m[1]));assert.deepEqual(W[0].sk,L);

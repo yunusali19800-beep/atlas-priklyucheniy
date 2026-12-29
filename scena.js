@@ -175,4 +175,6 @@ take();mo=new MutationObserver(take);mo.observe(sc,{childList:true});
 mo2=new MutationObserver(seen);const d=root.querySelector('#dots'),n=root.querySelector('#in');if(d)mo2.observe(d,{childList:true});if(n)mo2.observe(n,{childList:true,subtree:true});
 ro=new ResizeObserver(size);ro.observe(sc);root.addEventListener('pointermove',move);root.addEventListener('pointerdown',move);document.addEventListener('visibilitychange',wake);
 if(!calm)timer=setInterval(()=>{if(document.hidden||!zh)return;const r=Math.random();if(r<.5)pick(IDLE)(Math.random()*2|0);else look(N(-2.200,2.200),N(-1,1.800),1100)},2600);wake()},
-unmount(){mo?.disconnect();mo2?.disconnect();ro?.disconnect();clearInterval(timer);clearTimeout(gazeT);if(raf)cancelAnimationFrame(raf);raf=0;document.removeEventListener('visibilitychange',wake);const r=sc?.closest('#world');r?.removeEventListener('pointermove',move);r?.removeEventListener('pointerdown',move);sc=zh=null;parts=[];g=[];cur=''},M}})();
+unmount(){mo?.disconnect();mo2?.disconnect();ro?.disconnect();clearInterval(timer);clearTimeout(gazeT);if(raf)cancelAnimationFrame(raf);raf=0;document.removeEventListener('visibilitychange',wake);const r=sc?.closest('#world');r?.removeEventListener('pointermove',move);r?.removeEventListener('pointerdown',move);sc=zh=null;parts=[];g=[];cur=''},M,
+/* готовые украшения верха для новых мест: Scena.M.имя={v:рисунок,sv:'r,g,b',at:'x% y%',p:'pyl|pesok|pux|iskry',m:1 если темно} */
+D:{lamp,cloud,birds,rope,beam,bulbs,herb,plane,atom,balloon,flags,stal}}})();
