@@ -31,13 +31,24 @@ if(t=='btu'){if(wrong)for(const i of [0,1,2,3])if(i!=T.ok){await o_(i);await cli
 if(t=='voz'){const ks=['con','teplo','uvl','osu'];if(wrong)for(const i of ks.keys())if(ks[i]!=T.k){await o_(i);await click('Включить');await bad();await g.waitForTimeout(40)}await o_(ks.indexOf(T.k));await click('Включить')}
 if(t=='inv'){const wait=()=>click('Прошло'),d=q=>$(`[data-q="${q}"]`).click();if(wrong){for(let i=0;i<9&&!await $('.fb').count();i++)await wait();await bad();for(let i=0;i<6;i++)await d(1);for(let i=0;i<9&&!await $('.fb').count();i++)await wait();await bad()}
 let t=T.go,p=0,ph=0,hold=0;for(let i=0;i<20&&hold<3;i++){const need=Math.max(0,Math.min(6,T.c[ph]+t-24));while(p<need){await d(1);p++}while(p>need){await d(-1);p--}await wait();t+=T.c[ph]-p;hold=t==24?hold+1:0;if(hold==1&&T.c.length>ph+1)ph++}}
+if(t=='logs'){for(const [i,d] of T.o.entries()){const g_=d<14?0:d<25?1:2;await $('#ct').filter({hasText:`Бревно ${i+1} из`}).waitFor();if(wrong){await o_((g_+1)%3);await bad()}await o_(g_)}}
+if(t=='kant'){const c=x=>$(`[data-c="${x}"]`).focus().then(()=>g.keyboard.press('Enter')),K={four:'lrtb',two:'tb',half:'h',quar:'vh',slab:'r'};if(wrong)for(const w of {four:['lr','vh'],two:['lt','lrtb','v'],half:['l','vh'],quar:['v','lr'],slab:['v','lr']}[T.g]){for(const x of w)await c(x);await click('Готово');await bad();await click('Новое')}for(const x of K[T.g])await c(x);await snap('kant_put');await click('Готово')}
+if(t=='glue'){if(wrong){await click('Склеить');await bad()}for(const [i,v] of T.d.entries())if(v!=i%2)await o_(i);await click('Склеить')}
+if(t=='mat'){if(wrong)for(const [i,x] of T.o.entries())if(x!=T.k){await o_(i);await click('Взять');await bad()}await o_(T.o.indexOf(T.k));await click('Взять')}
+if(t=='lay'){let on=0;const set=async m=>{for(const i of T.p.keys())if((on^m)>>i&1)await o_(i);on=m};const sum=m=>T.p.reduce((a,v,i)=>a+(m>>i&1?v:0),0);let best=[];for(let m=1;m<1<<T.p.length;m++){if(T.L-sum(m)==T.best)best.push(m)}assert.deepEqual(best,[T.m]);if(wrong){await set((1<<T.p.length)-1);await click('Распилить');await bad();await set(T.m&-T.m);await click('Распилить');await bad()}await set(T.m);await click('Распилить')}
+if(t=='nail'){const v=T.o.map(o=>o[1]*T.q),k=v.indexOf(Math.max(...v)),hit=async n=>{for(const i of [0,1,2])for(let j=0;j<n;j++)await $(`[data-n="${i}"]`).click({position:{x:20,y:60}})};if(wrong){await click('Выбрать');await bad()}await hit(3);if(wrong)for(const i of [0,1,2])if(i!=k){await o_(i);await click('Выбрать');await bad()}await o_(k);await click('Выбрать')}
+if(t=='bend'){if(wrong){await o_(0);await click('Взять');await bad()}await click('Повесить');await snap('bend_put');await click('Снять');if(wrong)for(const i of [0,1,2])if(T.o[i]!=T.q){await o_(i);await click('Взять');await bad()}await o_(T.o.indexOf(T.q));await click('Взять')}
+if(t=='pair'){const A=i=>$(`[data-a="${i}"]`).click(),B=i=>$(`[data-b="${i}"]`).click();if(wrong){await B(0);await bad();await A(0);await B(1);await bad()}for(const i of T.p.keys()){await A(i);await B(i)}}
+if(t=='wet'){assert.equal(T.w/T.m*100,T.p);for(let i=0;i<4;i++)await click('Сушить');if(wrong)for(const [i,v] of T.o.entries())if(v!=T.p){await o_(i);await click('Записать');await bad()}await o_(T.o.indexOf(T.p));await click('Записать')}
+if(t=='shr'){if(wrong){await click('Отпилить');await bad();await slide(T.w+8);await click('Отпилить');await bad()}await slide(T.w);await click('Отпилить')}
+if(t=='dens'){T.o.forEach((o,i)=>assert(Math.abs(o[1]/o[0]-T.d[i])<1e-9));if(wrong)for(const i of [0,1,2])if(i!=T.k){await o_(i);await click('Опустить');await bad()}await o_(T.k);await click('Опустить')}
 await $('.fb.ok').waitFor();const f=await $('.fb').innerText();assert(!/undefined|NaN|null/.test(f),f)};
 const get=()=>g.evaluate(()=>JSON.parse(JSON.stringify(__t())));
 await g.goto(url);if(shots)await snap('map');await $(`[data-l="${les}"]`).click();
-for(;;){assert(++k<40);const T=await get();if(motion!='reduce')await g.waitForTimeout(350);cur=T.t;seen[T.t]=1;assert(await g.evaluate(()=>{const p=document.getElementById('panel');return document.documentElement.scrollWidth<=innerWidth&&p.scrollWidth<=p.clientWidth}),n+' '+T.t+': шире экрана');
+for(;;){assert(++k<40);const T=await get();if(motion!='reduce')await g.waitForTimeout(600);cur=T.t;seen[T.t]=1;assert(await g.evaluate(()=>{const p=document.getElementById('panel');return document.documentElement.scrollWidth<=innerWidth&&p.scrollWidth<=p.clientWidth}),n+' '+T.t+': шире экрана');
 const txt=await $('#in').innerText();assert(!/undefined|NaN|null/.test(txt),txt);const small=await g.evaluate(()=>[...document.querySelectorAll('#panel button')].filter(b=>{const r=b.getBoundingClientRect();return r.height<40||r.width<30}).length);assert.equal(small,0,T.t+': мелкие кнопки');
 await snap(T.t);if(T.t=='end')break;if(T.t=='say'){await $('#panel .go').click();continue}
-if(T.t=='rule'){for(let i=0;i<5;i++)await click('Другая');await click('Понятно');continue}if(T.t=='sense'){for(let i=0;i<4;i++)await click('Другой');await g.waitForTimeout(80);await snap('sense2');await click('Понятно');continue}
+if(T.t=='rule'){for(let i=0;i<5;i++)await click('Другая');await click('Понятно');continue}if(T.t=='know'){for(let i=0;i<5;i++){await snap('know'+i);await click('Показать')}await click('Понятно');continue}if(T.t=='sense'){for(let i=0;i<4;i++)await click('Другой');await g.waitForTimeout(80);await snap('sense2');await click('Понятно');continue}
 await solveOne(T);await snap(T.t+'_ok');
 /* выход посреди урока не теряет место */
 if(k==7){const i=(await g.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY)).L[les].i;await g.evaluate(()=>{location.hash='last'});await g.reload();assert.equal((await g.evaluate(()=>Miry.tech.data())).L[les].i,i);await solveOne(await get())}
@@ -52,7 +63,8 @@ await c.close();console.log('ок',n)}
 /* без памяти телефона берётся opt.data; чужие данные не ломают вход */
 await g.evaluate(()=>{localStorage.clear();go({data:{c:1,L:[{i:3,s:{}},{i:5,s:{bot:[1,1]}}]},go:'last'})});assert.equal((await g.evaluate(()=>Miry.tech.data())).L[1].i,5);
 await g.evaluate(()=>{Miry.tech.unmount();localStorage.clear();go({data:{c:-1,L:[{i:14,s:{mix:[2,2]}}]}})});assert.equal((await g.evaluate(()=>Miry.tech.data())).L[0].i,0);await c.close()}
-const jobs=[];for(const les of [0,1]){jobs.push([390,844,false,les,true],[360,640,true,les,true],[390,844,false,les,false,'no-preference']);for(const [w,h] of [[320,568],[720,900],[1100,700]])jobs.push([w,h,w==720,les,w==1100])}
-for(let i=0;i<14;i++)jobs.push([390,664,i%4>1,i%2]);
+/* второй довод: номера уроков через запятую, по умолчанию все */
+const LES=(process.argv[3]||'1,2,3,4').split(',').map(x=>x-1),jobs=[];for(const les of LES){jobs.push([390,844,false,les,true],[360,640,true,les,true],[390,844,false,les,false,'no-preference']);for(const [w,h] of [[320,568],[720,900],[1100,700]])jobs.push([w,h,w==720,les,w==1100])}
+for(let i=0;i<7*LES.length;i++)jobs.push([390,664,i%(2*LES.length)>=LES.length,LES[i%LES.length]]);
 await Promise.all([0,1,2,3].map(async()=>{while(jobs.length)await run(...jobs.shift())}));
 assert.deepEqual(errs,[]);console.log('Уроки технологии пройдены, ошибок нет. Виды экранов:',Object.keys(seen).join(' '));await b.close();s.close()})().catch(e=>{console.error(e);process.exit(1)});
