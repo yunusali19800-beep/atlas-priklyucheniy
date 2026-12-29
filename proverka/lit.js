@@ -1,5 +1,5 @@
 /* Проходит все уроки литературы верными и неверными ответами. node proverka/lit.js [папка для снимков] [номера уроков с нуля, через запятую] */
-const {chromium}=require('playwright'),assert=require('assert'),path=require('path'),{start}=require('./server');const SHOTS=process.argv[2]||'',ONLY=process.argv[3]?process.argv[3].split(',').map(Number):[0,1,2,3,4,5,6,7,8,9];
+const {chromium}=require('playwright'),assert=require('assert'),path=require('path'),{start}=require('./server');const SHOTS=process.argv[2]||'',ONLY=process.argv[3]?process.argv[3].split(',').map(Number):[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14];
 (async()=>{const {s,url}=await start(path.join(__dirname,'..')),b=await chromium.launch(),errs=[],seen=new Set();
 async function run(w,h,wrong,les,shots){const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',serviceWorkers:'block'}),g=await c.newPage(),n=`${w}x${h} урок ${les+1} ${wrong?'с ошибками':'без ошибок'}`;
 g.on('pageerror',e=>errs.push(n+': '+e));
@@ -8,7 +8,7 @@ const good=async()=>assert.equal(await $('.fb.ok').count(),1,n+': верный �
 const bad=async()=>{assert.equal(await $('.fb').count(),1,n+': нет разбора');assert.equal(await $('.fb.ok').count(),0,n+': неверный ответ принят');const t=await $('.fb').innerText();assert(!/undefined|null|NaN/.test(t)&&t.length>20,n+': '+t)};
 const fits=async()=>{const r=await g.evaluate(()=>{const p=document.getElementById('panel');return[document.documentElement.scrollWidth<=innerWidth,p.scrollWidth<=p.clientWidth,/undefined|null|NaN/.test(p.innerText),[...p.querySelectorAll('button')].filter(b=>b.offsetHeight<34).map(b=>b.innerText)]});assert(r[0]&&r[1],n+': шире экрана');assert(!r[2],n+': пустое место в тексте');assert(!r[3].length,n+': мелкая кнопка '+r[3])};
 await g.goto(url+'#literatura');await $(`[data-l="${les}"]`).click();let k=0;
-const T_=()=>g.evaluate(()=>{const T=__t();return{t:T.t,h:T.h,p:T.p,o:T.o,w:T.w,d:T.d,s:T.s,e:T.e,a:T.a,n:T.n,k:T.k,no:T.no,g:T.g}});
+const T_=()=>g.evaluate(()=>{const T=__t();return{t:T.t,h:T.h,p:T.p,o:T.o,w:T.w,d:T.d,s:T.s,e:T.e,a:T.a,n:T.n,k:T.k,l:T.l,i:T.i,no:T.no,g:T.g}});
 const T_x8=[0,1,2,3,4,5,6,7];
 async function step(T){
 if(T.t=='say')return $('#panel .go').click();
@@ -23,7 +23,7 @@ if(T.t=='order'){if(wrong){for(const e of [...T.e].reverse())await $(`[data-e="$
 if(T.t=='fill'){if(wrong){await click('ягоды');await click('траву');await click('Закрыть');await bad();await click('всё');await click('траву');await click('Закрыть');await bad();await click('ягоды');await click('Закрыть');await bad();await click('всё')}for(let i=0;i<3;i++)await click('траву');await click('ягоды');await click('Закрыть')}
 if(T.t=='nit'){const ok=T.o.map((o,i)=>o[1]?i:-1).filter(i=>i>=0),no=[...T.o.keys()].filter(i=>!ok.includes(i));assert.equal(ok.length,2,n);const c=i=>$(`[data-o="${i}"]`).click();if(wrong)for(const p of [[ok[0],no[0]],[no[1],no[2]],[no[3],ok[1]]]){for(const i of p)await c(i);await bad()}for(const i of ok)await c(i)}
 if(T.t=='golos')for(const l of T.s){if(wrong)for(const i of [0,1,2,3])if(i!=l[1]){await $(`[data-o="${i}"]`).click();await bad()}await $(`[data-o="${l[1]}"]`).click()}
-if(T.t=='tuman'){await $('.fog').scrollIntoViewIfNeeded();const b=await $('.fog').boundingBox();if(wrong){await $('.fog').focus();for(let i=0;i<4;i++)await g.keyboard.press('Enter')}else{for(const y of [.12,.38,.64,.88]){await g.mouse.move(b.x+4,b.y+b.height*y);await g.mouse.down();await g.mouse.move(b.x+b.width-4,b.y+b.height*y,{steps:14});await g.mouse.up()}}const o=v=>$('#qs button').filter({hasText:v});if(wrong)for(const v of ['лакомством','Обидой']){await o(v).click();await bad()}await o('Знаком').click()}
+if(T.t=='tuman'){await $('.fog').scrollIntoViewIfNeeded();const b=await $('.fog').boundingBox();if(wrong){await $('.fog').focus();for(let i=0;i<4;i++)await g.keyboard.press('Enter')}else{for(const y of [.12,.38,.64,.88]){if(await $('#qs button').count())break;await g.mouse.move(b.x+4,b.y+b.height*y);await g.mouse.down();await g.mouse.move(b.x+b.width-4,b.y+b.height*y,{steps:14});await g.mouse.up()}}const o=v=>$('#qs button').filter({hasText:v});if(wrong)for(const v of ['лакомством','Обидой']){await o(v).click();await bad()}await o('Знаком').click()}
 if(T.t=='kudri'){for(const x of [[0,2,4],[1,2,5]]){for(const i of x)await $(`[data-q="${i}"]`).click();await g.waitForTimeout(1000)}}
 const tx=(v,w='#w')=>$(w+' button').filter({hasText:v});
 if(T.t=='spas')for(const p of T.s){if(wrong)for(const v of [p[1][0],p[2][0]]){await tx(v).click();await bad()}await tx(p[0]).click()}
@@ -32,6 +32,17 @@ if(T.t=='gorod'){for(const i of [0,1,2,3,4])await $(`[data-u="${i}"]`).click();i
 if(T.t=='zvezdy'){if(wrong){await $('[data-q="4"]').click();await bad()}for(const i of [0,1,2,3,4,5,6])await $(`[data-q="${i}"]`).click();if(wrong)for(const v of ['плохо видит','не досталось']){await tx(v).click();await bad()}await tx('жалеет').click()}
 if(T.t=='solnce'){await $('.sky').scrollIntoViewIfNeeded();if(wrong)for(const i of T_x8)await $(`[data-q="${i}"]`).press('Enter');else{const b=await $('.sky').boundingBox();for(const y of [.76,.87]){await g.mouse.move(b.x+4,b.y+b.height*y);await g.mouse.down();await g.mouse.move(b.x+b.width-4,b.y+b.height*y,{steps:40});await g.mouse.up()}}if(wrong)for(const v of ['никогда','скучно']){await tx(v).click();await bad()}await tx('берегут').click()}
 if(T.t=='ozhiv')for(const p of T.s){if(wrong)for(const v of p.b){await tx(v[0]).click();await bad()}await tx(p.a).click()}
+if(T.t=='doira')for(const [j,l] of T.s.entries()){const a=l.split(/[ -]/).map(y=>{const t=y.replace(/[^а-яё]/gi,'');return+(t==t.toUpperCase())});for(const b of a){if(wrong){await $(`[data-b="${1-b}"]`).click();await bad()}await $(`[data-b="${b}"]`).click()}if(j<T.s.length-1)await g.waitForFunction(n=>document.getElementById('cp').textContent.startsWith('Строка '+n),j+2);else await $('.fb.ok').waitFor()}
+if(T.t=='ust')for(const [j,[a,b]] of T.s.entries()){const A=a.split(' '),B=b.split(' '),d=B.map((w,i)=>w==A[i]?-1:i).filter(i=>i>=0);assert.equal(d.length,1,n+': '+b);assert.equal(A.length,B.length);if(wrong)for(const i of B.keys())if(i!=d[0]){await $(`[data-i="${i}"]`).click();await bad()}await $(`[data-i="${d[0]}"]`).click();if(j<T.s.length-1)await g.waitForTimeout(800)}
+if(T.t=='rubai'){const c=async(x,i)=>$(`[data-i="${i}"]`).click();for(const [i,x] of T.s.entries())if(!x[1]&&wrong){await c(x,i);await bad()}for(const [i,x] of T.s.entries())if(x[1])await c(x,i)}
+if(T.t=='krasa')for(const x of T.s){if(wrong)for(const v of [x[3][0],x[4][0]]){await tx(v).click();await bad()}await tx(x[2]).click()}
+if(T.t=='dopis')for(const s of T.s){if(wrong)for(const x of s)if(!x[1]){await tx(x[0]).click();await bad()}await tx(s.find(x=>x[1])[0]).click()}
+if(T.t=='doroga')for(const p of T.s){if(wrong)for(const v of [p[1][0],p[2][0]]){await tx(v).click();await bad()}await tx(p[0]).click()}
+if(T.t=='slogi')for(const [j,x] of T.s.entries()){const c=v=>$('.syl button').filter({hasText:new RegExp('^'+v+'$')}).click();for(const [i,y] of x[1].entries()){if(wrong){await c(x[2]);await bad();for(const z of x[1].slice(i+1)){await c(z);await bad()}}await c(y)}if(j<T.s.length-1)await g.waitForTimeout(850)}
+if(T.t=='sink')for(const x of T.s){if(wrong)for(const v of [x[2][0],x[3][0]]){await tx(v).click();await bad()}await tx(x[1]).click()}
+if(T.t=='most'){const c=i=>$(`[data-o="${i}"]`).click();for(const [i,x] of T.s.entries())if(!x[2]&&wrong){await c(i);await bad()}for(const [i,x] of T.s.entries())if(x[2])await c(i)}
+if(T.t=='shifr')for(const w1 of [0,1])for(const [i,x] of T.o.entries())if(!!x[1]==!!w1&&(w1||wrong)){await $(`[data-o="${i}"]`).click();if(!w1)await bad()}
+if(T.t=='lodka'){for(const i of [2,0,1]){await $(`[data-o="${i}"]`).click();await g.waitForTimeout(2050);await fits()}await tx('втроём').click();await $('.fb.ok').waitFor()}
 if(T.t=='paint'){const o=v=>$('.chips button').filter({hasText:new RegExp('^'+v.toLowerCase()+'$')});if(wrong)for(const x of T.no){await o(x[0]).click();await bad()}for(const x of Object.values(T.k))await o(x[0]).click()}
 if(T.t=='kazan')for(const [j,p] of T.p.entries()){if(wrong)for(const [i,v] of T.g.entries())if(v!=p[1]&&!T.p.slice(0,j).some(x=>x[1]==v)){await $(`[data-g="${i}"]`).click();await bad()}await $(`[data-g="${T.g.indexOf(p[1])}"]`).click()}
 if(T.t=='coin')for(const i of [0,1,2])await $(`[data-m="${i}"]`).click();
