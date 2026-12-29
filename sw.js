@@ -1,9 +1,9 @@
 /* Работа без интернета. Список FILES пишет sobrat.py, руками его не менять.
    У каждого файла отпечаток: если сайт отдал не ту версию, обновление не ставится и повторится позже. */
 /*spisok*/const FILES={
- "index.html": "sha256-4wTawh8D+E4y1XUVdZGDxBLuss2FO4pBbbtOHLkNCtk=",
+ "index.html": "sha256-ieK/Aq3jiu6Uhskyx/Srt6/RGzp7yuSRBasZsxLp7qg=",
  "scena.js": "sha256-aVuB6xudUJrxDd1CkXAZm4x0b4nX3weSf5IqAhLTHdg=",
- "math.js": "sha256-rTpxQS6U/U7KLK5jvNqgqEb2KO2tx54GYdMlo52Mwsg=",
+ "math.js": "sha256-MpzB+LPv27TZHQuaOk0b8lc7LatSCW4N8qRAIltEj20=",
  "tech.js": "sha256-fEbIFUTQ2b7S6N6NefydYK2laxJJK/rPzT0JYfrmR6M=",
  "lit.js": "sha256-iN4kS4AlcQcM4G8DZr85ycHZIBnWs+iuOYJyNjd2FiA=",
  "eng.js": "sha256-uWIy5lMg2oI+FfCe+m/6dkBT1MRIBQtDDEHIP3D6mYg=",
