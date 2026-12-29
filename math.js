@@ -2,10 +2,14 @@
    Ключи прогресса math6-otnosheniya и lavka-otnosheniya-1 не менять. */
 {
 /* порядок уроков и умений записан в кодах прогресса: новое только в конец, порядок показа задаёт ORD */
-const INFO={les:['Лавка зелий','Мастерская мостов','Почта тайных коробок','Станция Сцепка'],steps:[16,16,16,16],sk:[['mix','eq','red','part'],['frac','whole','truth','ratio','fbar'],['add','sub','mul','read','div'],['like','one','same','mixed','sign']]};
+const INFO={les:['Лавка зелий','Мастерская мостов','Почта тайных коробок','Станция Сцепка','Машина превращений'],steps:[16,16,16,16,16],sk:[['mix','eq','red','part'],['frac','whole','truth','ratio','fbar'],['add','sub','mul','read','div'],['like','one','same','mixed','sign'],['times','order','bar','story','short']]};
+/* шестерёнка с центром в нуле */
+const gear=(r,c,d,n=10)=>`<g fill="${c}">${Array.from({length:n},(_,i)=>`<path d="M${-r*.16} ${-r}h${r*.32}l${r*.05} ${r*.3}h${-r*.42}z" transform="rotate(${i*360/n})"/>`).join('')}<circle r="${r*.8}"/></g><circle r="${r*.56}" fill="${d}"/><path d="M${-r*.09} ${-r*.6}h${r*.18}v${r*1.2}h${-r*.18}zM${-r*.6} ${-r*.09}h${r*1.2}v${r*.18}h${-r*1.2}z" fill="${c}"/><circle r="${r*.2}" fill="${c}"/><circle r="${r*.09}" fill="${d}"/>`;
 if(window.Scena){const D=Scena.D;
 Scena.M.pochta={v:D?D.beam(-64,'#8a5128','#6b3c1b')+D.bulbs(-48)+D.rope(60,-48,26,'<path d="M-18 0h36v24h-36z" fill="#fffaf1"/><path d="M-18 0l18 14 18-14" fill="none" stroke="#d92b57" stroke-width="3"/>')+D.rope(330,-48,20,'<path d="M-15 0h30v26h-30z" fill="#c67f42"/><path d="M-3 0h6v26h-6zM-15 10h30v5h-30z" fill="#ffc438"/>')+D.lamp(200,-58,'#d92b57'):'',sv:'255,220,150',at:'50% 32%',p:'pyl'};
-Scena.M.depo={v:D?D.cloud(-300,-40,.9,100)+D.cloud(150,-130,1.2,130)+D.birds(-10,'#5b3560',44)+D.bulbs(-60):'',sv:'255,190,130',at:'50% 46%',p:'iskry'}}
+Scena.M.depo={v:D?D.cloud(-300,-40,.9,100)+D.cloud(150,-130,1.2,130)+D.birds(-10,'#5b3560',44)+D.bulbs(-60):'',sv:'255,190,130',at:'50% 46%',p:'iskry'};
+const zub=(x,y,r,c,d,t)=>`<g transform="translate(${x} ${y})"><g class="z-spin" style="animation-duration:${t}s">${gear(r,c,d)}</g></g>`;
+Scena.M.zavod={v:zub(20,-70,62,'#b8863c','#8a6128',26)+zub(118,-24,34,'#d9a24a','#a8772c',-14)+zub(300,-90,74,'#8f6a34','#6d4e22',34)+zub(398,-14,36,'#c9953f','#96692a',16)+(D?D.lamp(200,-66,'#4fae9b'):''),sv:'255,225,160',at:'50% 34%',p:'pyl'}}
 const HTML=`<style>
 #app{height:100%;display:flex;flex-direction:column}
 #top{display:flex;align-items:center;gap:12px;padding:8px 16px;color:#fff;background:#0d4d55}
@@ -116,11 +120,24 @@ p{margin:0 0 12px}
 .opts.eqs button{font-size:20px;padding:4px}
 .keys [data-k=x]{font-size:clamp(15px,4.8vw,21px);padding:0}
 .al .ans+b{font-size:28px}
+.mch{position:relative;border-radius:18px;background:linear-gradient(#4a6b80,#345266);padding:16px 10px 14px;margin-bottom:8px;box-shadow:inset 0 0 0 3px #d9a24a,inset 0 -8px 0 #0003;overflow:hidden;min-height:112px;display:grid;place-items:center;align-content:center}
+.mch>svg{position:absolute;width:74px;height:74px;opacity:.5;transition:transform .8s cubic-bezier(.3,.9,.3,1)}.mch>svg.g1{left:-22px;bottom:-24px}.mch>svg.g2{right:-20px;top:-26px}
+.exp{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;font-size:29px;font-weight:800;color:#fff;line-height:1}
+.exp.pop{animation:lpop .35s}.exp>span{padding:0 1px}
+.exp button{border-radius:13px;font-weight:800;font-size:28px;height:48px;min-width:46px;padding:0 9px;line-height:1}
+.exp .lt{background:#fffaf1;color:var(--ink);box-shadow:0 0 0 3px var(--gold);animation:zov 1.6s infinite}.exp .lt u{text-decoration:none;color:var(--red)}
+@keyframes zov{50%{box-shadow:0 0 0 7px #ffc43866}}
+.exp .op{background:#d9a24a;color:#15323a;padding:0}.exp .hot{background:var(--gold);border-radius:9px;color:#15323a;padding:9px 7px}
+.exp .fall{animation:fall .5s cubic-bezier(.3,1.5,.5,1)}@keyframes fall{from{transform:translateY(-80px) scale(1.3);opacity:.3}}
+.frb{position:relative;display:grid;justify-items:center;gap:5px;min-width:130px}
+.frb>.ln{display:grid;align-items:center;width:100%;height:30px!important;padding:0!important;background:none}.frb>.ln::before{content:"";height:6px;border-radius:3px;background:#d9a24a}.frb>.ln.hot::before{background:#15323a}
+.shr{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;margin:0 0 9px}.shr i{display:grid;place-items:center;min-width:44px;height:44px;border-radius:50%;font-style:normal;font-weight:800;font-size:21px;color:#fff;background:radial-gradient(circle at 35% 28%,#ff9db4,#d92b57 62%);box-shadow:0 3px 0 #0002}
+.chn{text-align:center;color:#5b6c70;margin:0 0 6px;font-size:16px}
 .drop{animation:drop .6s forwards ease-in}@keyframes drop{from{transform:translateY(-150px)}80%{opacity:1}to{transform:translateY(0);opacity:0}}
 .rise{animation:rise .7s forwards ease-out}@keyframes rise{to{transform:translate(46px,-90px);opacity:0}}
 .roll{animation:roll 1s forwards cubic-bezier(.3,.1,.4,1)}@keyframes roll{from{transform:translateX(330px)}80%{opacity:1}to{transform:translateX(0);opacity:0}}
 .roll.bk{animation-name:rolb}@keyframes rolb{to{transform:translateX(330px)}}
-@media (prefers-reduced-motion:reduce){.bx,.bus i,.lab,.log2 div,.mdl .st,.mdl .st i,.slots .put,.wg,.tr,.tr *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.exp,.exp *,.bx,.bus i,.lab,.log2 div,.mdl .st,.mdl .st i,.slots .put,.wg,.tr,.tr *{animation:none!important}}
 </style>
 <div id="panel"><div id="in" aria-live="polite"><h2>Приключения в числах</h2><p>Открываем дверь…</p></div></div></div></div>`;
 /* всё состояние живёт внутри run: каждый вход начинается чисто, прогресс читается из памяти телефона */
@@ -130,7 +147,7 @@ const pl=(n,a,b,c)=>{const d=n%10,h=n%100;return n+' '+(d==1&&h!=11?a:d>1&&d<5&&
 const ch=n=>pl(n,'часть','части','частей'), st=n=>pl(n,'стакан','стакана','стаканов');
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 const PAIRS=[[2,3],[3,4],[2,5],[3,5],[4,5],[1,4]];
-const SK={mix:'Смешивать по рецепту',eq:'Узнавать равные отношения',red:'Сокращать отношение',part:'Делить на части',frac:'Записывать сравнение дробью',whole:'Находить часть от целого',ratio:'Переходить от дроби к отношению',truth:'Сравнивать двумя способами',fbar:'Находить длину по дроби',add:'Записывать «больше на»',sub:'Вычитать в верном порядке',mul:'Записывать несколько одинаковых',read:'Узнавать верную запись',div:'Записывать деление поровну',like:'Соединять одинаковое',one:'Помнить, что y это 1y',same:'Узнавать равные записи',mixed:'Отделять буквы от чисел',sign:'Следить за знаком минус'};
+const SK={mix:'Смешивать по рецепту',eq:'Узнавать равные отношения',red:'Сокращать отношение',part:'Делить на части',frac:'Записывать сравнение дробью',whole:'Находить часть от целого',ratio:'Переходить от дроби к отношению',truth:'Сравнивать двумя способами',fbar:'Находить длину по дроби',add:'Записывать «больше на»',sub:'Вычитать в верном порядке',mul:'Записывать несколько одинаковых',read:'Узнавать верную запись',div:'Записывать деление поровну',like:'Соединять одинаковое',one:'Помнить, что y это 1y',same:'Узнавать равные записи',mixed:'Отделять буквы от чисел',sign:'Следить за знаком минус',times:'Видеть умножение в записи 3z',order:'Соблюдать порядок действий',bar:'Считать сначала верх дроби',story:'Составлять запись по задаче',short:'Сначала упрощать, потом считать'};
 const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
 const COL=['#d92b57','#1d7f9f','#b8740a'];
 
@@ -151,6 +168,8 @@ dove:h=>`<path d="M296 234q-8-60 18-78h48q26 18 18 78z" fill="#8fa9c4"/><path d=
 coon:(h,s)=>`<path d="M372 226q34-8 26-52q-4-22-20-18q-12 6-2 24q6 22-14 30z" fill="#59616e"/><path d="M379 160q12 2 17 14l-17 6q-4-12 0-20zM383 192l16-4q0 12-5 20l-15-5z" fill="#2b3338"/><path d="M298 236q-6-56 18-72h44q24 16 18 72z" fill="#7d8796"/><path d="M318 236q0-42 20-46q20 4 20 46z" fill="#c9d1da"/><path d="M308 118l-2-26 24 14zM368 118l2-26-24 14z" fill="#59616e"/><path d="M312 112l0-12 11 7zM364 112l0-12-11 7z" fill="#f2a3b3"/><ellipse cx="338" cy="136" rx="35" ry="29" fill="#8d97a6"/><path d="M304 134q14-16 34-6q20-10 34 6q-6 18-22 14l-12-5-12 5q-16 4-22-14z" fill="#2b3338"/><ellipse cx="338" cy="152" rx="15" ry="11" fill="#dfe5ea"/>${face(338,133,true)}<path d="M333 145h10l-5 6z" fill="#15323a"/>${h?'<path d="M300 186q-20 4-24-14M376 186q12 2 14 14" fill="none" stroke="#59616e" stroke-width="11" stroke-linecap="round"/><rect x="258" y="146" width="28" height="22" rx="4" fill="#fffaf1" transform="rotate(-10 272 157)"/><path d="M266 157l5 5 9-10" fill="none" stroke="#3f9150" stroke-width="4" stroke-linecap="round"/>':`<path d="M300 190q-22 ${s?-20:4} -20 ${s?-34:-12}" fill="none" stroke="#59616e" stroke-width="11" stroke-linecap="round"/><g transform="translate(0 ${s?-24:0})"><rect x="262" y="150" width="32" height="24" rx="4" fill="#ffc438" transform="rotate(12 278 162)"/><path d="M272 156l12 13M285 157l-14 11" stroke="#a81d42" stroke-width="4" stroke-linecap="round"/></g>`}`,
 mole:h=>`<path d="M294 236q-8-60 20-76h48q28 16 20 76z" fill="#4a3f52"/><path d="M308 236l4-62h52l4 62z" fill="#2f6f9c"/><path d="M314 174l-4-16M362 174l4-16" stroke="#2f6f9c" stroke-width="8"/><path d="M326 194h24v16h-24z" fill="#245677"/><ellipse cx="338" cy="138" rx="33" ry="30" fill="#5d5068"/>${face(338,132,h)}<ellipse cx="338" cy="143" rx="9" ry="6.500" fill="#f2a3b3"/><path d="M304 120q2-28 34-28t34 28z" fill="#2f6f9c"/><path d="M300 121q38-12 76 0l2 8q-40-12-80 0z" fill="#1d4a68"/><circle cx="338" cy="106" r="7" fill="#ffc438"/><path d="M298 186q-22 ${h?-10:14} -22 ${h?-38:18}" fill="none" stroke="#4a3f52" stroke-width="12" stroke-linecap="round"/><g transform="translate(0 ${h?-54:0})"><path d="M270 204a7 7 0 0 1 14 0" fill="none" stroke="#2b3338" stroke-width="3"/><path d="M266 204h22v5h-22zM266 226h22v5h-22z" fill="#2b3338"/><path d="M268 209h18v17h-18z" fill="#ffe08a"/></g>`,
 goo:(h,s)=>h?`<path d="M300 236q-8-4-6-16l4-50h80l4 50q2 12-6 16z" fill="#bfe3ea"/><path d="M302 232q-4-6-2-18l2-22q36-14 72 0l2 22q2 12-2 18z" fill="#8fd08a"/><path d="M292 158h92v14h-92z" fill="#d92b57"/><path d="M292 158h92v5h-92z" fill="#ef6a8a"/>${face(338,202,false)}`:`<path d="M284 236q-14-14 2-34q-4-34 22-46q8-${s?46:30} 32-${s?46:30}q26 0 32 34q24 14 18 44q14 18 0 32z" fill="#5dba5a"/><path d="M296 236q-6-22 10-24t16 24zM350 236q0-18 14-18t14 18z" fill="#4a9e49"/><path d="M314 168q-16 6-16 26" fill="none" stroke="#c9f2b8" stroke-width="7" stroke-linecap="round"/><path d="M288 206q-22-4-24 ${s?-30:12}M388 200q12-6 8 ${s?-34:16}" fill="none" stroke="#5dba5a" stroke-width="13" stroke-linecap="round"/>${face(340,164,true)}<path d="M322 186q18 ${s?26:14} 38-2q-18 6-38 2z" fill="#15323a"/>${s?'<g transform="translate(250 146) rotate(-14)"><path d="M0 0h30v22h-30z" fill="#1d7f9f"/><path d="M26 4h16v16h-16z" fill="#c67f42"/></g>':''}`,
+owl:h=>`<path d="M296 236q-10-66 18-88h48q28 22 18 88z" fill="#8a5a3a"/><path d="M312 236q-6-50 26-56q32 6 26 56z" fill="#e8cfa4"/><path d="M322 198q5 6 10 0M334 198q5 6 10 0M346 198q5 6 10 0M328 211q5 6 10 0M340 211q5 6 10 0" fill="none" stroke="#b98f5c" stroke-width="3" stroke-linecap="round"/><path d="M300 170q-22 ${h?-22:22} -14 ${h?-44:52}q20-6 26-30z" fill="#6d4329"/><path d="M376 170q22 ${h?-22:22} 14 ${h?-44:52}q-20-6-26-30z" fill="#6d4329"/><path d="M308 118l-6-26 26 14zM368 118l6-26-26 14z" fill="#6d4329"/><ellipse cx="338" cy="136" rx="36" ry="30" fill="#9c6a45"/><circle cx="326" cy="134" r="15" fill="#f3e2c2"/><circle cx="350" cy="134" r="15" fill="#f3e2c2"/>${face(338,132,true)}<path d="M332 142h12l-6 11z" fill="#f08a4b"/><path d="M304 114q34-16 68 0v8q-34-14-68 0z" fill="#5b3a26"/><circle cx="326" cy="110" r="11" fill="#d9a24a"/><circle cx="350" cy="110" r="11" fill="#d9a24a"/><circle cx="326" cy="110" r="7" fill="#7ad4ee"/><circle cx="350" cy="110" r="7" fill="#7ad4ee"/>`,
+bot:(h,s)=>`<path d="M306 168h64q8 0 8 8v44q0 8-8 8h-64q-8 0-8-8v-44q0-8 8-8z" fill="${h?'#5fae9f':'#e08a3c'}"/><path d="M312 178h52v26h-52z" fill="#2b3338"/><path d="${h?'M320 191l10 9 24-17':'M344 180l-14 13h9l-5 10 15-14h-9z'}" fill="${h?'none':'#ffc438'}" stroke="${h?'#9be08a':'none'}" stroke-width="5" stroke-linecap="round"/><circle cx="316" cy="230" r="9" fill="#2b3338"/><circle cx="338" cy="230" r="9" fill="#2b3338"/><circle cx="360" cy="230" r="9" fill="#2b3338"/><path d="M328 156h20v14h-20z" fill="#8fa0a8"/><path d="M302 104h72q8 0 8 8v40q0 8-8 8h-72q-8 0-8-8v-40q0-8 8-8z" fill="${h?'#7cc7b8':'#f2a458'}"/><path d="M306 114h64v36h-64z" fill="#c9e6ee"/>${face(338,128,true)}<path d="M338 104v-14" stroke="#8fa0a8" stroke-width="4"/><circle cx="338" cy="86" r="7" fill="${h?'#9be08a':'#d92b57'}"/><path d="M298 184q-20 ${s?-16:h?12:0} -22 ${s?-40:h?22:-14}M378 184q14 ${s?-16:h?12:0} 14 ${s?-40:h?22:-14}" fill="none" stroke="#8fa0a8" stroke-width="9" stroke-linecap="round"/>${s?'<path d="M252 110h44v26h-44z" fill="#fffaf1"/><text x="274" y="130" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="20" fill="#d92b57">38</text>':''}`,
 cat:()=>`<g transform="translate(264 0)">${CAT}</g>`,
 boss:h=>`<path d="M290 236q-16-40 6-60q-10-40 26-50q30-28 54 4q30 12 18 48q16 26-4 58q-14-12-26 0q-12-12-24 0q-14-12-26 0q-12-12-24 0z" fill="${h?'#b9c6cb':'#5c6f86'}"/><g fill="#fff"><circle cx="328" cy="158" r="12"/><circle cx="356" cy="152" r="15"/></g><circle cx="331" cy="159" r="5"/><circle cx="352" cy="155" r="6"/><path d="M324 188q18 ${h?-10:14} 38 -2" fill="none" stroke="#15323a" stroke-width="4" stroke-linecap="round"/>`};
 let th=0,view={who:'dragon',happy:false,f:.4};
@@ -192,7 +211,21 @@ function depo(){put(`<svg data-m="depo" viewBox="0 0 400 260" preserveAspectRati
 const fly=(h,ms)=>add(`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">${h}</svg>`,ms);
 const toss=up=>fly(`<g class="${up?'drop':'rise'}"><circle cx="200" cy="158" r="9" fill="#d92b57"/><circle cx="197" cy="155" r="3" fill="#fff" opacity=".8"/></g>`,700);
 const roll=on=>fly(`<g class="roll ${on?'':'bk'}"><path d="M96 180h40v26h-40z" fill="#1d7f9f"/><path d="M92 175h48v7h-48z" fill="#155f78"/><circle cx="106" cy="213" r="8" fill="#15323a"/><circle cx="127" cy="213" r="8" fill="#15323a"/></g>`,1000);
-function scene(o={}){view.sly=false;Object.assign(view,o);if(th==1)return valley();if(th==2)return pochta();if(th==3)return depo();const c=lerp(view.f),bt=(x,y,col,w=16)=>`<path d="M${x} ${y}v-14h-2v-5h${w-6}v5h-2v14q10 4 10 14v12q0 4-4 4h-${w+4}q-4 0-4-4v-12q0-10 10-14z" transform="translate(0 -22)" fill="${col}"/><rect x="${x-6}" y="${y-8}" width="4" height="14" rx="2" fill="#fff" opacity=".45"/>`;
+function zavod(){const G=(x,y,r,c,d,t)=>`<g transform="translate(${x} ${y})"><g class="z-spin" style="animation-duration:${t}s">${gear(r,c,d)}</g></g>`;
+put(`<svg data-m="zavod" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet"><path d="M-600-600h1600v900h-1600z" fill="#2f5d73"/><path d="M-600 190h1600v110h-1600z" fill="#234657"/><path d="M-600 186h1600v7h-1600z" fill="#d9a24a"/>
+<g fill="#28526500" stroke="#3a6d85" stroke-width="2" opacity=".8"><path d="M-600 40h1600M-600 90h1600M-600 140h1600"/></g>
+${G(52,62,34,'#d9a24a','#a8772c',18)}${G(108,40,22,'#b8863c','#8a6128',11)}${G(352,54,30,'#c9953f','#96692a',15)}
+<path d="M120 150h40v14h-26v50h-14zM280 150h-40v14h26v50h14z" fill="#b8863c"/>
+<path d="M-600 228h1600v80h-1600z" fill="#6d4a35"/><path d="M-600 228h1600v7h-1600z" fill="#a8774f"/>
+<path d="M150 120h100q10 0 10 10v98h-120v-98q0-10 10-10z" fill="#4fae9b"/><path d="M240 120h10q10 0 10 10v98h-20z" fill="#3a8a7b"/><path d="M168 78h64l-18 30v14h-28v-14z" fill="#d9a24a"/><path d="M164 72h72v9h-72z" fill="#f0c26e"/>
+<path d="M158 134h52v28h-52z" fill="#15323a"/><path d="${view.happy?'M172 148l8 8 16-17':'M168 148h8M180 148h8M192 148h8'}" fill="none" stroke="${view.happy?'#9be08a':'#ffc438'}" stroke-width="4" stroke-linecap="round"/><path d="M218 138h12v10h-12zM218 152h12v10h-12z" fill="${view.happy?'#9be08a':'#d92b57'}"/>
+<path d="M164 196h72v32h-72z" fill="#234657"/>${view.happy?'<path d="M184 214a16 16 0 1 0 32 0a16 16 0 1 0-32 0z" fill="#ffc438"/><path d="M200 203l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff"/>':'<path d="M164 196h72v10h-72z" fill="#3a8a7b"/>'}${G(200,178,13,'#f0c26e','#a8772c',4)}
+<g class="live">${CAT}</g><g class="${view.happy?'hop':'live l2'}">${WHO[view.who](view.happy,view.sly)}</g>
+<path d="M-600 232h1600v80h-1600z" fill="#6d4a35"/><path d="M-600 228h1600v8h-1600z" fill="#a8774f"/></svg>`)}
+/* шар с числом падает в воронку; пар после каждого действия */
+const ball=n=>fly(`<g class="drop" style="animation-duration:.8s"><circle cx="200" cy="78" r="17" fill="#d92b57"/><circle cx="194" cy="71" r="5" fill="#fff" opacity=".7"/><text x="200" y="85" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="18" fill="#fff">${n}</text></g>`,800);
+const puff=()=>fly('<g fill="#fff" opacity=".85"><circle class="dr" style="--dx:-46px" cx="146" cy="126" r="10"/><circle class="dr" style="--dx:-24px" cx="156" cy="118" r="7"/><circle class="dr" style="--dx:46px" cx="254" cy="126" r="10"/><circle class="dr" style="--dx:24px" cx="244" cy="118" r="7"/></g>',600);
+function scene(o={}){view.sly=false;Object.assign(view,o);if(th==1)return valley();if(th==2)return pochta();if(th==3)return depo();if(th==4)return zavod();const c=lerp(view.f),bt=(x,y,col,w=16)=>`<path d="M${x} ${y}v-14h-2v-5h${w-6}v5h-2v14q10 4 10 14v12q0 4-4 4h-${w+4}q-4 0-4-4v-12q0-10 10-14z" transform="translate(0 -22)" fill="${col}"/><rect x="${x-6}" y="${y-8}" width="4" height="14" rx="2" fill="#fff" opacity=".45"/>`;
 put(`<svg data-m="lavka" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#ffd98a"/><stop offset="1" stop-color="#ff9f7a"/></linearGradient></defs>
 <path d="M-600-600h1600v900h-1600z" fill="#12666f"/><path d="M-600 206h1600v100h-1600z" fill="#0d4d55"/>
 <rect x="22" y="18" width="88" height="92" rx="44" fill="#7a4326"/><rect x="29" y="25" width="74" height="79" rx="37" fill="url(#sk)"/><path d="M29 84q20-18 38-6q18-14 36 4q-6 22-37 22t-37-20z" fill="#c65b55"/><path d="M64 25h4v79h-4z" fill="#7a4326"/>
@@ -258,6 +291,25 @@ sign:J('sign','Что-то увезли',v=>`Знак минус показыв�
 same(){const v=R(VR),n=N(4,7),a=N(2,n-2);return{sk:'same',t:'sel',v,o:mixUp([[`${co(a,v)} + ${co(n-a,v)}`,1],[`${n+1}${v} − ${v}`,1],[`${co(a,v)} + ${n-a}`,0,`${n-a} это отдельные ящики, а не вагоны. С ${co(a,v)} они не складываются.`],[`${v} + ${n}`,0,`Здесь один вагон и ${pl(n,'ящик','ящика','ящиков')}. А ${n}${v} это ${pl(n,'вагон','вагона','вагонов')}.`]]),who:'goat',h:`Где спрятано ${n}${v}?`,x:`Выбери все записи, которые равны <b>${n}${v}</b>.`,why:`${co(a,v)} + ${co(n-a,v)} = ${n}${v}, и ${n+1}${v} − ${v} = ${n}${v}.`}},
 glued(){const v=R(VR),a=N(2,4),b=N(2,4),c=N(4,7);return{sk:'same',t:'sel',v,o:mixUp([[`${a}${v} + ${b}${v} = ${a+b}${v}`,1],[`${c}${v} − ${v} = ${c-1}${v}`,1],[`${a}${v} + ${b} = ${a+b}${v}`,0,`Липун склеил вагоны с ящиками. ${a}${v} + ${b} короче уже не станет.`],[`${c}${v} − ${v} = ${c}`,0,`Убрали один вагон, осталось ${pl(c-1,'вагон','вагона','вагонов')}: ${c-1}${v}.`]]),who:'goo',h:'Где Липун не напутал?',x:'Липун всё перемешал. Выбери <b>только верные</b> равенства.',why:'Вагоны складываем с вагонами, а буква без числа это один вагон.'}},
 long:J('mixed','Самый длинный состав',v=>`Последний поезд Липуна. Сделай запись как можно короче.`,v=>[[N(3,5),v],[N(2,5),''],[-1,v],[N(2,3),v],[N(1,4),'']],'goo')});
+/* ---------- алгебра: значение выражения ----------
+   top: верх записи, числа и знаки, {c} это буква с числом перед ней; den: число под чертой */
+const te=(x,v)=>x.c?co(x.c,v):x,es=(top,den,v)=>{const a=top.map(x=>te(x,v)).join(' ');return den?fr(a,den):a};
+const V5=['x','z','m','k','a','n'],V=(v,z)=>`при <b>${v} = ${z}</b>`;
+const sh=v=>`Поставь шар с числом на место буквы <b>${v}</b>.`;
+Object.assign(G,{
+vAdd(){const v=R(V5),z=N(3,12),n=N(4,15);return{t:'calc',v,val:z,top:[{c:1},'+',n],who:'owl',h:'Запусти машину',x:sh(v)}},
+vSub(){const v=R(V5),z=N(3,12),n=z+N(4,20);return{t:'calc',v,val:z,top:[n,'−',{c:1}],who:'owl',h:'Машина вычитает',x:`${sh(v)} Теперь буква стоит в конце.`}},
+vMul(){const v=R(V5),z=N(3,9),n=N(3,9);return{t:'calc',v,val:z,top:[{c:n}],who:'owl',h:'Спрятанный знак',x:`${sh(v)} Следи, какой знак появится между числами.`}},
+times(){const v=R(V5),z=N(4,9),c=3;return{sk:'times',t:'sel',v,o:mixUp([[`${c} × ${z}`,1],[`${z} + ${z} + ${z}`,1],[`${c}${z}`,0,`Число не приписывают рядом. ${c}${v} значит ${c} раза по ${v}.`],[`${c} + ${z}`,0,`Между числом и буквой спрятано умножение, а не сложение.`]]),who:'hog',h:`Что такое ${c}${v}?`,x:`Чему равно <b>${c}${v}</b> ${V(v,z)}? Выбери все верные записи.`,why:`${c}${v} = ${c} × ${z} = ${c*z}.`}},
+ordPlus(){const v=R(V5),z=N(3,9),c=N(2,6),n=N(3,15);return{sk:'order',t:'calc',v,val:z,top:Math.random()<.5?[n,'+',{c}]:[{c},'+',n],who:'goat',h:'Что считать первым?',x:`Найди значение ${V(v,z)}. Нажимай на знаки по порядку действий.`}},
+ordMin(){const v=R(V5),z=N(3,8),c=N(2,5),n=c*z+N(3,20);return{sk:'order',t:'calc',v,val:z,top:[n,'−',{c}],who:'yeti',h:'Не торопись вычитать',x:`Найди значение ${V(v,z)}. Какой знак нажмёшь первым?`}},
+barPlus(){const v=R(V5),d=N(2,6),q=N(3,8),z=N(2,d*q-2),n=d*q-z;return{sk:'bar',t:'calc',v,val:z,top:[{c:1},'+',n],den:d,who:'hog',h:'Черта дроби',x:`Найди значение ${V(v,z)}. Черта тоже знак: она делит весь верх.`}},
+barBig(){const v=R(V5),d=N(2,5),z=N(3,8),c=N(2,5);let n=c*z%d;while(n<3)n+=d;if(n>=c*z){n=d*Math.ceil(3/d)}const top=n<c*z&&(c*z-n)%d==0?[{c},'−',n]:[{c},'+',(d-c*z%d)%d+d];return{sk:'bar',t:'calc',v,val:z,top,den:d,who:'bot',h:'Торопыга жмёт на черту',x:`Найди значение ${V(v,z)}. Посчитай сначала весь верх.`}},
+story(){const v=R(V5),c=N(2,6),z=N(3,8);if(Math.random()<.5){const n=N(7,14);return{sk:'story',t:'calc',v,val:z,top:[{c},'+',n],who:'goat',h:'Фонарики',x:`В мастерской <b>${v}</b> фонариков, в каждом по ${pl(c,'лампочке','лампочки','лампочек')}. Ещё ${pl(n,'лампочка лежит','лампочки лежат','лампочек лежат')} в коробке. Сколько всего лампочек?`,pick:mixUp([[`${c}${v} + ${n}`,1],[`${v} + ${c} + ${n}`,0,`В каждом фонарике по ${pl(c,'лампочке','лампочки','лампочек')}, поэтому ${c} берём ${v} раз.`],[`${c} + ${n}${v}`,0,`Наоборот: по ${pl(c,'лампочке','лампочки','лампочек')} в каждом фонарике, а ${n} лежат отдельно.`]])}}
+const n=c*z+N(4,15);return{sk:'story',t:'calc',v,val:z,top:[n,'−',{c}],who:'goat',h:'Заводные игрушки',x:`Было ${pl(n,'винтик','винтика','винтиков')}. Собрали <b>${v}</b> игрушек, на каждую ушло по ${pl(c,'винтику','винтика','винтиков')}. Сколько винтиков осталось?`,pick:mixUp([[`${n} − ${c}${v}`,1],[`${c}${v} − ${n}`,0,'Сначала было то, от чего отнимают. Сколько винтиков было?'],[`${n} − ${c} − ${v}`,0,`Винтики ушли на каждую игрушку, поэтому ${c} берём ${v} раз.`]])}},
+storyBar(){const v=R(V5),d=N(3,6),q=N(3,8),n=N(3,9),z=d*q+n;return{sk:'story',t:'calc',v,val:z,top:[{c:1},'−',n],den:d,who:'bot',h:'Шестерёнки по коробкам',x:`Привезли <b>${v}</b> шестерёнок. Торопыга сломал ${n}, остальные разложили поровну в ${pl(d,'коробку','коробки','коробок')}. Сколько в одной коробке?`,pick:mixUp([[fr(`${v} − ${n}`,d),1],[`${fr(v,d)} − ${n}`,0,'Так сначала раскладывают все шестерёнки, даже сломанные.'],[`${v} − ${fr(n,d)}`,0,'Так на коробки делят только сломанные шестерёнки.']])}},
+short(){const v=R(V5),b=N(2,4),a=b+N(2,4),n=N(2,8),z=N(3,9);return{sk:'short',t:'join',v,val:z,s:[[a,v],[n,''],[-b,v]],who:'yeti',h:'Сначала короче',x:`Найди значение ${V(v,z)}. Считать будет легче, если сперва сделать запись короче.`}},
+rush(){const v=R(V5),z=N(4,9),c=N(3,5),n=N(3,6);return{sk:'times',t:'sel',v,o:mixUp([[`${c}${v} = ${c*z}`,1],[`${n} + ${c}${v} = ${n+c*z}`,1],[`${c}${v} = ${c}${z}`,0,`Торопыга просто приписал ${z}. А нужно ${c} × ${z} = ${c*z}.`],[`${n} + ${c}${v} = ${(n+c)*z}`,0,`Торопыга сначала сложил ${n} и ${c}. А умножение идёт первым: ${n} + ${c*z} = ${n+c*z}.`]]),who:'bot',h:'Проверь Торопыгу',x:`Он посчитал ${V(v,z)} и ошибся два раза. Выбери <b>верные</b> ответы.`,why:`${c}${v} = ${c} × ${z} = ${c*z}, а ${n} + ${c}${v} = ${n} + ${c*z} = ${n+c*z}.`}}});
 const boss=(g,n)=>()=>({...g(),boss:n});
 const LESSON1=[
 ()=>({t:'say',who:'dragon',h:'Дракончик охрип',x:'Вместо огня у него выходит только дым. Кот-ученик нашёл рецепт, но сам считать не любит. Поможешь?',btn:'Помочь'}),
@@ -299,13 +351,23 @@ G.like,G.one,G.same,G.oneAdd,G.mixed,G.sign,
 boss(G.glued,3),boss(()=>({...G.sign(),who:'goo'}),2),boss(G.long,1),
 ()=>({t:'end',who:'goo'})];
 Object.assign(POOL,{add:[G.add,G.trap],sub:[G.subRev,G.sub],mul:[G.mul],div:[G.div,G.divMe],read:[G.readOn,G.readIn],like:[G.like],one:[G.one,G.oneAdd],mixed:[G.mixed,G.long],sign:[G.sign],same:[G.same,G.glued]});
+const LESSON5=[
+()=>({t:'say',who:'owl',h:'Машина превращений',x:'Сова построила машину: внутрь падает число, а наружу выезжает ответ. Только никто не знает, на какие кнопки нажимать. Поможешь её запустить?',btn:'К машине'}),
+G.vAdd,G.vSub,G.vMul,
+()=>({t:'machine',who:'owl'}),
+G.times,G.ordPlus,G.barPlus,G.ordMin,G.story,G.short,
+()=>({t:'say',who:'bot',h:'Робот Торопыга рвётся к кнопкам!',x:'Он нажимает всё подряд слева направо и не смотрит на знаки. Три верных ответа научат его не спешить.',btn:'Остановить робота'}),
+boss(G.rush,3),boss(G.storyBar,2),boss(G.barBig,1),
+()=>({t:'end',who:'bot'})];
+Object.assign(POOL,{times:[G.times,G.rush],order:[G.ordPlus,G.ordMin],bar:[G.barPlus,G.barBig],story:[G.story,G.storyBar],short:[G.short]});
 const L=[
 {n:'Лавка зелий',d:'Что такое отношение и части',st:LESSON1,sk:['mix','eq','red','part'],hp:n=>'Осталось прогнать туман: '+pl(n,'зелье','зелья','зелий'),end:['Туман рассеялся!','Путаник ушёл учить порядок чисел.']},
 {n:'Мастерская мостов',d:'Отношение и дробь',st:LESSON2,sk:['frac','whole','truth','ratio','fbar'],hp:n=>'Перевёртыш держится: '+pl(n,'ответ','ответа','ответов'),end:['Мост готов!','Перевёртыш встал на ноги, а козлик уже у бабушки.']},
 {n:INFO.les[2],d:'Буква вместо числа',st:LESSON3,sk:['add','sub','mul','read','div'],hp:n=>'Енот держит чужие наклейки: '+n,end:['Почта работает!','Енот вернул наклейки и теперь помогает голубю.']},
-{n:INFO.les[3],d:'Как сделать запись короче',st:LESSON4,sk:['like','one','same','mixed','sign'],hp:n=>'Липун ещё липнет: '+pl(n,'ответ','ответа','ответов'),end:['Поезда отправлены!','Липун сидит в банке и клеит только марки.']}];
+{n:INFO.les[3],d:'Как сделать запись короче',st:LESSON4,sk:['like','one','same','mixed','sign'],hp:n=>'Липун ещё липнет: '+pl(n,'ответ','ответа','ответов'),end:['Поезда отправлены!','Липун сидит в банке и клеит только марки.']},
+{n:INFO.les[4],d:'Находим значение записи',st:LESSON5,sk:['times','order','bar','story','short'],hp:n=>'До остановки Торопыги: '+pl(n,'ответ','ответа','ответов'),end:['Машина работает!','Торопыга теперь смотрит на знаки, прежде чем нажимать.']}];
 /* главы в порядке учебника: номера уроков из L */
-const ORD=[['Алгебра',[2,3]],['Отношения',[0,1]]];
+const ORD=[['Алгебра',[2,3,4]],['Отношения',[0,1]]];
 const SOON=[['Три друга','Отношение трёх величин'],['Весы перемен','Когда отношение меняется']];
 const KEY='math6-otnosheniya';let A={c:-1,L:L.map(()=>({i:0,s:{}}))},LESSON=LESSON1;
 let S=A.L[0],T,train=null,first=true;
@@ -319,7 +381,7 @@ $('in').querySelectorAll('[data-l]').forEach(e=>e.onclick=()=>{beep(520,.1);open
 const idx=()=>train?ti:S.i;
 function next(){if(train){ti++;if(ti>=train.length){train=null;S.i=LESSON.length-1}}else S.i=Math.min(S.i+1,LESSON.length-1);save();show()}
 function show(){T=list()[idx()]();first=true;$('dots').innerHTML=list().map((_,i)=>`<i class="${i<=idx()?'on':''}"></i>`).join('');
-$('scene').className=/bar|pick|truth|cut|pack|secret|expr|sel|train|couple|join/.test(T.t)?'sm':'';scene({who:T.who,happy:T.t=='end',f:.4});$('panel').scrollTop=0;
+$('scene').className=/bar|pick|truth|cut|pack|secret|expr|sel|train|couple|join|calc|machine/.test(T.t)?'sm':'';scene({who:T.who,happy:T.t=='end',f:.4});$('panel').scrollTop=0;
 const hp=T.boss?`<p class="known">${L[A.c].hp(T.boss)}</p>`:'';
 $('in').innerHTML=(T.h?`<h2>${T.h}</h2><p>${T.x}</p>${hp}`:'')+'<div id="w"></div><div id="fb"></div>';UI[T.t]();$('in').classList.remove('turn');void $('in').offsetWidth;$('in').classList.add('turn')}
 const btn=(txt,fn,cls='')=>{const b=document.createElement('button');b.className='go '+cls;b.textContent=txt;b.onclick=fn;return b};
@@ -464,7 +526,7 @@ lose('Другой знак',say[T.op]);
 
 sel(){key=null;const sel=new Set();$('w').innerHTML=`<div class="opts eqs">${T.o.map((o,i)=>`<button data-o="${i}" aria-pressed="false">${o[0]}</button>`).join('')}</div>`;
 $('w').querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{const i=+e.dataset.o;sel.has(i)?sel.delete(i):sel.add(i);e.classList.toggle('sel');e.setAttribute('aria-pressed',sel.has(i));beep(440,.05);$('fb').innerHTML=''});
-const c=btn('Проверить',()=>{if(!sel.size)return fb(false,'Выбери записи','Нажми на те, что подходят.');const bad=[...sel].map(i=>T.o[i]).find(o=>!o[1]);if(bad)return lose('Одна запись не подходит',`${bad[0]}: ${bad[2][0].toLowerCase()+bad[2].slice(1)}`);
+const c=btn('Проверить',()=>{if(!sel.size)return fb(false,'Выбери записи','Нажми на те, что подходят.');const bad=[...sel].map(i=>T.o[i]).find(o=>!o[1]);if(bad)return lose('Одна запись не подходит',`${bad[0]}: ${/^(Липун|Торопыга)/.test(bad[2])?bad[2]:bad[2][0].toLowerCase()+bad[2].slice(1)}`);
 if(T.o.some((o,i)=>o[1]&&!sel.has(i)))return lose('Есть ещё одна','Выбранное верно, но подходит и другая запись.');
 c.remove();$('w').querySelectorAll('button').forEach(b=>b.disabled=true);win(T.why)});$('w').append(c)},
 
@@ -490,7 +552,38 @@ if(fin)return;
 if(ask){let [i,j]=ask;if(s[i][0]<0)[i,j]=[j,i];const q=document.createElement('div');$('w').append(q);const m=s[j][0]<0;
 quiz(q,s[i][0],m?'−':'+',Math.abs(s[j][0]),s[i][1],r=>{const lo=Math.min(i,j),hi=Math.max(i,j);s[lo]=[r,s[i][1]];s.splice(hi,1);if(s[0][0]<0){const p=s.findIndex(x=>x[0]>0);s.unshift(s.splice(p,1)[0])}bump=s.findIndex(x=>x[0]==r);ask=null;log.push(line(s));$('fb').innerHTML='';roll(!m);beep(660,.12);draw()});q.scrollIntoView({block:'nearest'});return}
 $('w').append(btn('Короче нельзя',()=>{const k=s.map(x=>x[1]),two=k.find((x,i)=>k.indexOf(x)!=i);if(two!=null)return lose('Можно ещё короче',two?`Здесь несколько частей с буквой ${v}. Их можно соединить.`:'Здесь несколько чисел без буквы. Их можно соединить.');
-s.sort((a,b)=>(b[1]!='')-(a[1]!=''));log[log.length-1]=line(s);ask='fin';draw();win(log.join(' = ')+(s.length>1?'. Вагоны и ящики остались отдельно.':'.'))}))};draw()}};
+s.sort((a,b)=>(b[1]!='')-(a[1]!=''));log[log.length-1]=line(s);ask='fin';if(T.val){log.pop();const f=line(s);$('w').innerHTML=`<p class="chn">${[...log,f].join(' = ')}</p><div id="eng"></div>`;Zvuk.yes();return engine($('eng'),s.flatMap(([n,k],i)=>[...(i?['+']:[]),k?{c:n}:n]),0)}draw();win(log.join(' = ')+(s.length>1?'. Вагоны и ящики остались отдельно.':'.'))}))};draw()},
+calc(){key=null;if(!T.pick)return engine($('w'),T.top,T.den);
+$('w').innerHTML=`<div class="ask">Какая запись подходит?</div><div class="opts one eqs">${T.pick.map((o,i)=>`<button data-c="${i}" style="text-align:center;font-weight:800">${o[0]}</button>`).join('')}</div>`;
+$('w').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{const o=T.pick[+e.dataset.c];if(!o[1])return lose('Эта запись о другом',o[2]);$('fb').innerHTML='';Zvuk.yes();$('w').innerHTML=`<p class="chn">Запись верная. Найди её значение ${V(T.v,T.val)}.</p><div id="eng"></div>`;engine($('eng'),T.top,T.den)})},
+
+machine(){key=null;const c=N(2,4),n=N(3,7),seen=[];$('w').innerHTML=`<h2>Секрет машины</h2><p>Букву меняем на число и считаем по порядку: сначала умножение и деление, потом сложение и вычитание.</p><div class="mch">${gears(0)}<div class="exp"><span>${c}x + ${n}</span></div></div><div class="log2"></div><p>Черта дроби делит весь верх, поэтому в ${fr('x + 4',2)} сначала считаем x&nbsp;+&nbsp;4.</p>`;let k=0;
+$('w').append(btn('Бросить шар',()=>{let r;do r=N(2,12);while(seen.includes(r));seen.push(r);if(seen.length>3)seen.shift();ball(r);Zvuk.pour(r);turnG(++k);const e=$('w').querySelector('.exp');e.innerHTML=`<span>${c} × <b class="fall" style="display:inline-block;color:#ffc438">${r}</b> + ${n}</span>`;
+$('w').querySelector('.log2').innerHTML=seen.map(r=>`<div>x = ${r}: ${c} × ${r} + ${n} = ${c*r} + ${n} = ${c*r+n}</div>`).join('')},'alt'),btn('Понятно, запускаем',next))}};
+const gears=k=>['g1','g2'].map((g,i)=>`<svg class="${g}" viewBox="-50 -50 100 100" style="transform:rotate(${(i?-1:1)*k*72}deg)">${gear(46,'#d9a24a','#a8772c')}</svg>`).join('');
+const turnG=k=>requestAnimationFrame(()=>document.querySelectorAll('.mch>svg').forEach((e,i)=>e.style.transform=`rotate(${(i?-1:1)*k*72}deg)`));
+/* машина: шар с числом ставят на место буквы, потом нажимают на знаки в верном порядке и считают */
+function engine(box,top,den){const v=T.v,z=T.val;let a=[...top],d=den,on=false,ask=-1,k=0,fx='',log=[es(a,d,v)],miss=0,t='';
+const kn=o=>'×÷'.includes(o),ops=()=>a.map((x,i)=>typeof x=='string'?i:-1).filter(i=>i>=0),want=()=>{const o=ops();return o.length?o.find(i=>kn(a[i]))??o[0]:'bar'};
+const draw=()=>{const hot=i=>ask===i-1||ask===i||ask===i+1,cell=(x,i)=>x.c?`<button class="lt" data-z aria-label="Поставить число вместо буквы ${v}">${x.c>1?x.c:''}<u>${v}</u></button>`:typeof x=='string'?ask==-1&&on?`<button class="op" data-op="${i}" aria-label="${{'+':'сложить','−':'вычесть','×':'умножить'}[x]}">${x}</button>`:`<span class="${ask!='bar'&&hot(i)?'hot':''}">${x}</span>`:`<span class="${ask!='bar'&&ask>=0&&hot(i)?'hot':''} ${fx=='z'&&x==z||fx===i?'fall':''}">${x}</span>`;
+const line=`<div class="exp">${a.map(cell).join('')}</div>`;
+box.innerHTML=(on?log.length>1?`<p class="chn">${log[log.length-2]} =</p>`:'':`<div class="shr"><i>${z}</i> ${v} = ${z}</div>`)+`<div class="mch">${gears(k)}${d?`<div class="frb">${line}<button class="ln ${ask=='bar'?'hot':''}" data-bar aria-label="Разделить верх на ${d}" ${ask!=-1?'disabled':''}></button><div class="exp"><span class="${ask=='bar'?'hot':''}">${d}</span></div></div>`:line}</div><div id="q"></div>`;fx='';
+const lt=box.querySelector('[data-z]');if(lt)lt.onclick=()=>{const i=a.findIndex(x=>x.c),c=a[i].c;a.splice(i,1,...(c>1?[c,'×',z]:[z]));on=true;fx='z';log.push(es(a,d,v));ball(z);Zvuk.pour(z);$('fb').innerHTML='';go()};
+if(!on)$('q').innerHTML='<p class="chn">Нажми на букву в машине</p>';else if(ask==-1)$('q').innerHTML='<p class="chn">Нажми на знак, который считают первым</p>';
+box.querySelectorAll('[data-op]').forEach(e=>e.onclick=()=>{const i=+e.dataset.op;if(i!==want())return lose('Сначала умножение',`Знак «${a[i]}» подождёт: умножение выполняют раньше сложения и вычитания.`);ask=i;beep(520);$('fb').innerHTML='';draw();quest()});
+const b=box.querySelector('[data-bar]');if(b)b.onclick=()=>{if(!on)return fb(false,'Сначала число',`Поставь ${z} на место буквы ${v}.`);if(ops().length)return lose('Сначала верх дроби','Черта делит весь верх целиком. Посчитай, что стоит сверху.');ask='bar';draw();quest()}};
+/* если знак остался один, выбирать нечего: сразу считаем */
+const go=()=>{const o=ops();ask=-1;if(!o.length&&!d){const r=a[0];draw();$('q').innerHTML='';box.querySelector('.exp').classList.add('pop');puff();return win(log.join(' = ')+'.')}if(o.length+(d?1:0)==1)ask=o.length?o[0]:'bar';draw();turnG(++k);if(ask!=-1)quest()};
+const quest=()=>{const bar=ask=='bar',[x,o,y]=bar?[a[0],'÷',d]:[a[ask-1],a[ask],a[ask+1]],r=o=='+'?x+y:o=='−'?x-y:o=='×'?x*y:x/y;miss=0;t='';
+$('q').innerHTML=`<div class="al"><span class="known">${x} ${o} ${y} =</span><div class="ans" id="an">?</div></div><div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="x" aria-label="Стереть" style="grid-column:span 2">Стереть</button></div>`;
+const press=q=>{if(q=='ok'){if(!t)return;const n=+t;t='';$('an').textContent='?';if(n==r){key=null;if(bar){a=[r];d=0}else a.splice(ask-1,3,r);fx=bar?0:ask-1;log.push(es(a,d,v));$('fb').innerHTML='';puff();Zvuk.knock();return go()}
+miss++;if(miss>1)return lose(`Здесь ${r}`,`${x} ${o} ${y} = ${r}. Введи это число.`);
+if(o=='×'&&n==+(''+x+y))return lose('Знак умножения потерялся',`${x} и ${y} нужно умножить, а не записать рядом.`);
+if(o!='+'&&n==x+y)return lose('Другой знак','Получилась сумма. Посмотри на знак ещё раз.');if(o=='+'&&n==x*y)return lose('Другой знак','Получилось умножение, а здесь плюс.');
+return lose('Пока не то',{'+':`Прибавь к ${x} число ${y}.`,'−':`Отними от ${x} число ${y}.`,'×':`Возьми ${pl(x,'раз','раза','раз')} по ${y}.`,'÷':`Раздели ${x} на ${pl(y,'равную часть','равные части','равных частей')}.`}[o])}
+if(q=='x')t=t.slice(0,-1);else if(t.length<3){t+=q;beep(380,.04)}$('an').textContent=t||'?'};
+$('q').querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>press(e.dataset.k));$('q').append(btn('Готово',()=>press('ok')));key=press;$('q').scrollIntoView({block:'nearest'})};
+draw()}
 const wag=(n,v,off,mv)=>Array.from({length:n},(_,i)=>`<span class="${v?'wg':'cr'} ${off?'off':''} ${mv&&i==n-1?'in':''}">${v||''}</span>`).join('');
 /* сколько получится: ввод числа перед буквой */
 function quiz(box,a,op,b,v,ok){let t='',miss=0;const r=op=='+'?a+b:a-b;box.innerHTML=`<div class="al"><span class="known">${co(a,v)} ${op} ${co(b,v)} =</span><div class="ans" id="an">?</div>${v?`<b>${v}</b>`:''}</div><div class="keys">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<button data-k="x" aria-label="Стереть" style="grid-column:span 2">Стереть</button></div>`;

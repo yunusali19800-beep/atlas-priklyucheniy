@@ -42,6 +42,13 @@ if(t=='pair'){const A=i=>$(`[data-a="${i}"]`).click(),B=i=>$(`[data-b="${i}"]`).
 if(t=='wet'){assert.equal(T.w/T.m*100,T.p);for(let i=0;i<4;i++)await click('Сушить');if(wrong)for(const [i,v] of T.o.entries())if(v!=T.p){await o_(i);await click('Записать');await bad()}await o_(T.o.indexOf(T.p));await click('Записать')}
 if(t=='shr'){if(wrong){await click('Отпилить');await bad();await slide(T.w+8);await click('Отпилить');await bad()}await slide(T.w);await click('Отпилить')}
 if(t=='dens'){T.o.forEach((o,i)=>assert(Math.abs(o[1]/o[0]-T.d[i])<1e-9));if(wrong)for(const i of [0,1,2])if(i!=T.k){await o_(i);await click('Опустить');await bad()}await o_(T.k);await click('Опустить')}
+if(t=='luch'){const free=T.c;if(wrong){await click('Измерить');await bad();if(T.tilt){await slide(-free);await click('Измерить');await bad()}}if(T.tilt)for(let i=0;i<Math.abs(T.a);i++)await $(`[data-a="${T.a>0?-1:1}"]`).click();if(wrong&&T.tilt){await slide(-(free>90?30:150));await click('Измерить');await bad()}await slide(-free);await click('Измерить')}
+if(t=='puz'){if(wrong){await click('Положить');await bad()}for(let i=0;i<Math.abs(T.a);i++)await $(`[data-q="${T.a>0?-1:1}"]`).click();await click('Положить')}
+if(t=='puz2'){if(wrong){await click('Ставить');await bad()}for(let i=0;i<Math.abs(T.p[0]);i++)await $(`[data-d="${T.p[0]>0?-1:1},0"]`).click();if(wrong){await click('Ставить');await bad()}for(let i=0;i<Math.abs(T.p[1]);i++)await $(`[data-d="0,${T.p[1]>0?-1:1}"]`).click();await click('Ставить')}
+if(t=='mish'){if(wrong)for(const i of [0,1,2,3])if(T.o[i]!='wall'){await o_(i);await click('Направить');await bad()}await o_(T.o.indexOf('wall'));await click('Направить')}
+if(t=='rezh'){const p=k=>$(`[data-r="${k}"]`).focus().then(()=>g.keyboard.press('Enter'));if(wrong){for(const m of ['a','b','h','ab','ah','bh','abh'])if(m!=T.n){for(const k of m)await p(k);await click('Посчитать');await bad();for(const k of m)await p(k)}}for(const k of T.n)await p(k);await click('Посчитать')}
+if(t=='stolb'){if(wrong){await click('Положить');await bad()}for(const i of [0,1,2]){const d=7+T.g[i]-9;for(let j=0;j<Math.abs(d);j++)await $(`[data-i="${i}"][data-q="${d>0?1:-1}"]`).click();if(wrong&&i<2&&7+T.g[i+1]!=9){await click('Положить');await bad()}}await click('Положить')}
+if(t=='razm'){assert.equal(T.L%(T.n+1),0);if(wrong){await click('Разметить');await bad();await slide(T.L/(T.n+1)-1);await click('Разметить');await bad()}await slide(T.L/(T.n+1));await click('Разметить')}
 await $('.fb.ok').waitFor();const f=await $('.fb').innerText();assert(!/undefined|NaN|null/.test(f),f)};
 const get=()=>g.evaluate(()=>JSON.parse(JSON.stringify(__t())));
 await g.goto(url);if(shots)await snap('map');await $(`[data-l="${les}"]`).click();
@@ -64,7 +71,7 @@ await c.close();console.log('ок',n)}
 await g.evaluate(()=>{localStorage.clear();go({data:{c:1,L:[{i:3,s:{}},{i:5,s:{bot:[1,1]}}]},go:'last'})});assert.equal((await g.evaluate(()=>Miry.tech.data())).L[1].i,5);
 await g.evaluate(()=>{Miry.tech.unmount();localStorage.clear();go({data:{c:-1,L:[{i:14,s:{mix:[2,2]}}]}})});assert.equal((await g.evaluate(()=>Miry.tech.data())).L[0].i,0);await c.close()}
 /* второй довод: номера уроков через запятую, по умолчанию все */
-const LES=(process.argv[3]||'1,2,3,4').split(',').map(x=>x-1),jobs=[];for(const les of LES){jobs.push([390,844,false,les,true],[360,640,true,les,true],[390,844,false,les,false,'no-preference']);for(const [w,h] of [[320,568],[720,900],[1100,700]])jobs.push([w,h,w==720,les,w==1100])}
+const LES=(process.argv[3]||'1,2,3,4,5').split(',').map(x=>x-1),jobs=[];for(const les of LES){jobs.push([390,844,false,les,true],[360,640,true,les,true],[390,844,false,les,false,'no-preference']);for(const [w,h] of [[320,568],[720,900],[1100,700]])jobs.push([w,h,w==720,les,w==1100])}
 for(let i=0;i<7*LES.length;i++)jobs.push([390,664,i%(2*LES.length)>=LES.length,LES[i%LES.length]]);
 await Promise.all([0,1,2,3].map(async()=>{while(jobs.length)await run(...jobs.shift())}));
 assert.deepEqual(errs,[]);console.log('Уроки технологии пройдены, ошибок нет. Виды экранов:',Object.keys(seen).join(' '));await b.close();s.close()})().catch(e=>{console.error(e);process.exit(1)});
