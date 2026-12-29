@@ -6,7 +6,7 @@ g.on('pageerror',e=>errs.push(n+': '+e));const $=q=>g.locator(q),click=t=>$('#pa
 const num=async v=>{for(const d of String(v))await k_(d);await click('Готово')};
 const bad=async()=>{assert.equal(await $('.fb').count(),1,n);assert.equal(await $('.fb.ok').count(),0,n+': неверный ответ принят')};
 await g.goto(url);await $('[data-w="0"]').click();await $(`[data-l="${les}"]`).click();let k=0,kinds=[];
-for(;;){assert(++k<40);const T=await g.evaluate(()=>{const {t,a,b,fix,tot,o,p,q,r,u,kn,ask,ans,n,d,v,c,A,B,op,nums,me,s,top,den,val,pick,cs,g,sk}=__t();return{t,a,b,fix,tot,o,p,q,r,u,kn,ask,ans,n,d,v,c,A,B,op,nums,me,s,top,den,val,pick,cs,g,sk}});kinds.push(T.t);
+for(;;){assert(++k<40);const T=await g.evaluate(()=>{const {t,a,b,fix,tot,o,p,q,r,u,kn,ask,ans,n,d,v,c,A,B,op,nums,me,s,top,den,val,pick,cs,g,sk,small,V,d2,n2,rest}=__t();return{t,a,b,fix,tot,o,p,q,r,u,kn,ask,ans,n,d,v,c,A,B,op,nums,me,s,top,den,val,pick,cs,g,sk,small,V,d2,n2,rest}});kinds.push(T.t);
 assert(await g.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),n+': шире экрана');
 if(shots&&SHOTS)await g.screenshot({path:`${SHOTS}/${w}_${les}_${String(k).padStart(2,0)}${T.t}.png`});
 if(T.t=='end')break;if(T.t=='say'){await $('#panel .go').click();continue}
@@ -16,6 +16,23 @@ if(T.t=='level'){for(let i=0;i<4;i++)await click('Следующий');await cli
 const pick3=async()=>{if(!T.pick)return;assert.equal(T.pick.filter(o=>o[1]).length,1);for(const [i,o] of T.pick.entries())if(wrong&&!o[1]){await $(`[data-c="${i}"]`).click();await bad()}await $(`[data-c="${T.pick.findIndex(o=>o[1])}"]`).click()};
 /* дробь: пишет верх и низ; ответ проверки посчитан отдельно от кода урока */
 const frac=async(a,b)=>{await $('[data-s="0"]').click();for(const d of String(a))await k_(d);await $('[data-s="1"]').click();for(const d of String(b))await k_(d);await click('Готово')},nod=(a,b)=>b?nod(b,a%b):a;
+if(T.t=='ropes'){for(let i=0;i<5;i++)await click('Другой кусок');await click('Понятно');continue}if(T.t=='cups'){for(let i=0;i<4;i++)await click('Другая пиала');await click('Понятно');continue}if(T.t=='resid'){await click('Сравнить');await click('Сравнить');await click('Понятно');continue}
+const wrongNum=async(...v)=>{if(wrong)for(const x of v){await num(x);await bad()}},wrongFr=async(...v)=>{if(wrong)for(const [x,y] of v){await frac(x,y);await bad()}};
+/* деление на дробь: A ÷ B, запись превращают в умножение и считают */
+const flipd=async([a,b],[c,d])=>{const f=i=>$(`[data-f="${i}"]`).click(),ch=()=>click('Проверить запись');if(wrong){await ch();await bad();await f(1);await ch();await bad();await f(1);await f(2);await ch();await bad();await f(0);await ch();await bad();await f(0);await f(1)}else{await f(1);await f(2)}await ch();const x=a*d,y=b*c;
+if(x%y){await wrongFr([y,x],[a*c+7,b*d+9]);const q=nod(x,y);k%2?await frac(x,y):await frac(x/q,y/q)}else{await wrongNum(x/y+1);if(y>1)await wrongNum(x);await num(x/y)}};
+if(T.t=='flipd'){await pick3();await flipd(T.A,T.B)}
+if(T.t=='rope'){const all=T.n*T.b/T.a;assert(Number.isInteger(all));if(wrong){await click('Отрезать');await bad()}for(let i=1;i<T.b;i++)await $('[data-d="1"]').click();await click('Отрезать');if(all>2){await click('Отрезать');await click('Нарезать')}else if(all>1)await click('Отрезать');await wrongNum(all+1);if(T.a>1)await wrongNum(T.n*T.b);await num(all)}
+if(T.t=='tea'){const x=T.a*T.d,y=T.b*T.c,q=nod(x,y),ok=T.b*T.d/nod(T.b,T.d),ms=(await $('[data-m]').allInnerTexts()).map(Number);assert(ms.includes(ok),n+JSON.stringify(T)+ms);if(wrong){await click('Налить');await bad();for(const m of ms)if(T.a*m%T.b||T.c*m%T.d){await $(`[data-m="${m}"]`).click();await click('Налить');await bad()}}await $(`[data-m="${ok}"]`).click();
+const cn=Math.ceil(x/y);for(let i=0;i<Math.min(cn,2);i++)await click('Налить');if(cn>2)await click('Разлить');if(x%y==0){await wrongNum(x/y+1);await num(x/y)}else{await wrongFr([y/q,x/q],[x/q+1,y/q+4]);await frac(x/q,y/q)}}
+/* полоска: доли считаются здесь заново, целыми числами */
+if(T.t=='model'){const go=()=>click('Проверить полоску'),j=async(p,m)=>{for(let i=0;i<Math.abs(m);i++)await $(`[data-p="${p}"][data-d="${m<0?-1:1}"]`).click()};if(wrong){await go();await bad();if(2*T.d<=10){await j('k',2*T.d-1);await j('p',2*T.a);await go();await bad();assert.match(await $('.fb').innerText(),/больше, чем нужно/);await j('p',-2*T.a);await j('k',1-2*T.d)}}await j('k',T.d-1);if(wrong){await j('p',T.a+1);await go();await bad();await j('p',-1)}else await j('p',T.a);await go();
+const r=T.d-T.a;let m=1,B=0;if(T.d2){while(r*m%T.d2)m++;B=r*m/T.d2*T.n2;if(wrong){await go();await bad();if(T.n2*T.d*m%T.d2==0&&T.n2*T.d*m/T.d2<=r*m){await j('m',m-1);await j('q',T.n2*T.d*m/T.d2);await go();await bad();assert.match(await $('.fb').innerText(),/от всего/);await j('m',1-m)}}await j('m',m-1);if(wrong&&B+1<=r*m){await j('q',B+1);await go();await bad();await j('q',-1)}else await j('q',B);await go()}
+const P={a:T.a*m,b:B,c:r*m-B,all:T.d*m},u=T.V/P[T.kn];assert.equal(u,T.u);assert(u>1&&P.c>0&&P.all<=36,n+JSON.stringify(P));if(P[T.kn]>1)await wrongNum(T.V*P[T.kn]);await wrongNum(u+1);await num(u);await wrongNum(P[T.ask]*u+1);if(P[T.ask]*u!=T.V)await wrongNum(T.V);await num(P[T.ask]*u);
+/* проверка условием: возвращаемся от ответа к известному числу */
+if(T.ask=='all'){const X=P.all*u,a=X*T.a/T.d,b=T.d2?(X-a)*T.n2/T.d2:0;assert.equal({a,b,c:X-a-b}[T.kn],T.V)}}
+if(T.t=='prod'){const [r,d]=T.B,[x,y]=T.A,q=nod(x*r,y*d);if(T.a!=r)await wrongFr([T.a,d]);await wrongFr([99,1]);await frac(r,d);if(x*d*y!=x*r*y)await wrongFr([x,y]);await wrongFr([99,1]);await frac(x*r/q,y*d/q)}
+if(T.t=='bags'){const z=T.n-T.n/T.d*T.a;assert.equal(z,T.rest);if(T.n!=2*z)await wrongNum(T.n-z);await wrongNum(99);await num(z);await flipd([z,1],[T.p,T.q])}
 if(T.t=='scale'){const j=(p,m)=>(async()=>{for(let i=0;i<m;i++)await $(`[data-p="${p}"][data-d="1"]`).click()})();if(T.n){const go=()=>$('#panel .go').click();if(wrong){await go();await bad();await j('l',T.n);await go();await bad()}else await j('l',T.n);if(wrong){await j('r',T.n+1);await go();await bad();await $('[data-p="r"][data-d="-1"]').click()}else await j('r',T.n);await go()}
 if(T.c>1){if(wrong){await click('Готово');await bad()}await j('p',T.c-1);await click('Готово')}assert.match(await $('.fb.ok').innerText(),new RegExp('весит '+T.val+'\\D'))}
 if(T.t=='solve'){await pick3();let c=T.cs.reduce((a,x)=>a+x,0),q=T.n,r=c*T.val+q,once=wrong;const ans=async v=>{if(once){once=false;await num(v+1);await bad();await num(999);await bad()}await num(v)};
@@ -36,7 +53,7 @@ if(T.t=='pack'){const j=(p,d)=>$(`[data-p="${p}"][data-d="${d}"]`).click();if(wr
 if(T.t=='expr'){const w=async(x,o,y)=>{for(const i of [0,1,2])if((await $(`[data-s="${i}"]`).innerText()).match(/[^?\s]/))await $(`[data-s="${i}"]`).click();for(const z of [x,o,y])await $(`[data-v="${z}"]`).click();await click('Наклеить')};
 if(wrong){await click('Наклеить');await bad();for(const o of ['+','−','×','÷'])if(o!=T.op){await w(T.A,o,T.B);await bad()}if('−÷'.includes(T.op)){await w(T.B,T.op,T.A);await bad()}if(T.me){await w(T.A,'÷',T.me);await bad();assert.match(await $('.fb').innerText(),/забыли/)}await w(T.v,T.op,T.v);await bad()}
 if('+×'.includes(T.op)&&k%2)await w(T.B,T.op,T.A);else await w(T.A,T.op,T.B)}
-if(T.t=='sel'){assert.equal(T.o.filter(o=>o[1]).length,2);if(wrong)for(const i of [0,1,2,3])if(!T.o[i][1]){await o_(i);await click('Проверить');await bad();await o_(i)}const ok=[0,1,2,3].filter(i=>T.o[i][1]);if(wrong){await o_(ok[0]);await click('Проверить');await bad();await o_(ok[0])}for(const i of ok)await o_(i);await click('Проверить')}
+if(T.t=='sel'){assert.equal(new Set(T.o.map(o=>o[0])).size,4,n+' повтор ответов '+JSON.stringify(T.o));assert.equal(T.o.filter(o=>o[1]).length,2);if(wrong)for(const i of [0,1,2,3])if(!T.o[i][1]){await o_(i);await click('Проверить');await bad();await o_(i)}const ok=[0,1,2,3].filter(i=>T.o[i][1]);if(wrong){await o_(ok[0]);await click('Проверить');await bad();await o_(ok[0])}for(const i of ok)await o_(i);await click('Проверить')}
 if(T.t=='train'){if(wrong){await click('Записать');await bad()}for(let i=0;i<T.b;i++)await $('[data-d="1"]').click();await click('Записать');const v=T.op=='+'?T.a+T.b:T.a-T.b;if(wrong){await num(T.op=='+'?T.a:T.a+T.b);await bad();await num(99);await bad()}await num(v)}
 if(T.t=='join'){let s=T.s,first=true;const tap=i=>$(`[data-t="${i}"]`).click(),read=async()=>g.evaluate(()=>[...document.querySelectorAll('[data-t]')].map(e=>{const b=e.querySelector('b').textContent,v=b.replace(/\d/g,''),n=v?+(b.replace(/\D/g,'')||1):+b;return[e.querySelector('em').textContent=='−'?-n:n,v]}));
 if(wrong){await click('Короче');await bad();const i=s.findIndex(x=>x[1]),j=s.findIndex(x=>!x[1]);if(j>=0){await tap(i);await tap(j);await bad();assert.match(await $('.fb').innerText(),/разные/)}}
@@ -54,12 +71,12 @@ const A=JSON.parse(await g.evaluate(()=>localStorage.getItem('math6-otnosheniya'
 if(wrong){await click('Потренировать');assert.notEqual(await g.evaluate(()=>__t().t),'end')}
 await c.close();console.log('ок',n,k,'экранов')}
 /* несколько окон сразу, чтобы проверка шла быстрее */
-const Q=[];for(const [w,h] of [[390,844],[360,640],[720,900],[320,568],[1100,700]])for(const les of [0,1,2,3,4,5,6])for(const wrong of [false,true])Q.push([w,h,wrong,les,!wrong&&w<400]);
-for(let i=0;i<28;i++)Q.push([390,664,i%14<7,i%7]);if(process.env.LES)for(let i=Q.length;i--;)if(!process.env.LES.includes(Q[i][3]))Q.splice(i,1);
+const Q=[];for(const [w,h] of [[390,844],[360,640],[720,900],[320,568],[1100,700]])for(const les of [0,1,2,3,4,5,6,7,8,9])for(const wrong of [false,true])Q.push([w,h,wrong,les,!wrong&&w<400]);
+for(let i=0;i<40;i++)Q.push([390,664,i%20<10,i%10]);if(process.env.LES)for(let i=Q.length;i--;)if(!process.env.LES.includes(Q[i][3]))Q.splice(i,1);
 await Promise.all([1,2,3,4].map(async()=>{while(Q.length)await run(...Q.shift())}));
 /* прогресс из версии с двумя уроками остаётся, новые уроки пустые; глава «Алгебра» стоит первой */
 {const c=await b.newContext({serviceWorkers:'block'}),g=await c.newPage();await g.goto(url);await g.evaluate(()=>localStorage.setItem('math6-otnosheniya',JSON.stringify({c:1,L:[{i:15,s:{mix:[3,4]},d:1},{i:7,s:{frac:[1,2]}}]})));await g.reload();await g.locator('[data-w="0"]').click();await g.waitForSelector('[data-l]');
-assert.deepEqual(await g.locator('[data-l]').evaluateAll(a=>a.map(e=>[e.dataset.l,e.querySelector('i').textContent])),[['2','1'],['3','2'],['4','3'],['5','4'],['6','5'],['0','6'],['1','7']]);
-const t=await g.locator('[data-l]').allInnerTexts();assert.match(t[0],/Начать/);assert.match(t[5],/Пройден, с первой попытки 3 из 4/);assert.match(t[6],/шаг 8 из 16/);await g.locator('[data-l="2"]').click();const A=await g.evaluate(()=>JSON.parse(localStorage.getItem('math6-otnosheniya')));assert.equal(A.L.length,7);assert.equal(A.L[0].d,1);assert.equal(A.L[1].i,7);assert.deepEqual(A.L[1].s,{frac:[1,2]});
-const I=await g.evaluate(()=>Miry.math.info);assert.deepEqual(I.sk.map(x=>x.length),[4,5,5,5,5,5,5]);await c.close()}
+assert.deepEqual(await g.locator('[data-l]').evaluateAll(a=>a.map(e=>[e.dataset.l,e.querySelector('i').textContent])),[['2','1'],['3','2'],['4','3'],['5','4'],['6','5'],['7','6'],['8','7'],['9','8'],['0','9'],['1','10']]);
+const t=await g.locator('[data-l]').allInnerTexts();assert.match(t[0],/Начать/);assert.match(t[8],/Пройден, с первой попытки 3 из 4/);assert.match(t[9],/шаг 8 из 16/);await g.locator('[data-l="2"]').click();const A=await g.evaluate(()=>JSON.parse(localStorage.getItem('math6-otnosheniya')));assert.equal(A.L.length,10);assert.equal(A.L[0].d,1);assert.equal(A.L[1].i,7);assert.deepEqual(A.L[1].s,{frac:[1,2]});
+const I=await g.evaluate(()=>Miry.math.info);assert.deepEqual(I.sk.map(x=>x.length),[4,5,5,5,5,5,5,5,5,5]);await c.close()}
 assert.deepEqual(errs,[]);console.log('Все уроки пройдены, ошибок нет');await b.close();s.close()})().catch(e=>{console.error(e);process.exit(1)});

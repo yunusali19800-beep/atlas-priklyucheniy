@@ -1,14 +1,14 @@
 /* Работа без интернета. Список FILES пишет sobrat.py, руками его не менять.
    У каждого файла отпечаток: если сайт отдал не ту версию, обновление не ставится и повторится позже. */
 /*spisok*/const FILES={
- "index.html": "sha256-sF6VtlJ6kXt54TtjsXOvhBOZbStyI1wvJnQHl7u4Jbc=",
+ "index.html": "sha256-g5WiCL3ysiau5waQP2ttbKGH1CYUTSrKE//VNp0DJUg=",
  "scena.js": "sha256-aVuB6xudUJrxDd1CkXAZm4x0b4nX3weSf5IqAhLTHdg=",
- "math.js": "sha256-MpzB+LPv27TZHQuaOk0b8lc7LatSCW4N8qRAIltEj20=",
- "tech.js": "sha256-fEbIFUTQ2b7S6N6NefydYK2laxJJK/rPzT0JYfrmR6M=",
- "lit.js": "sha256-iN4kS4AlcQcM4G8DZr85ycHZIBnWs+iuOYJyNjd2FiA=",
- "eng.js": "sha256-7kksQij2UdO5RBldISjo3MOygXVnkHGNZjSQdjpdO3k=",
- "hist.js": "sha256-Fctj269bJAJeHWjroGnCiUhhKt6XL6jU3lZwciioPGM=",
- "sci.js": "sha256-Vr8dGCBpgdREL7oY+JWJaDF0uLitMSYZmOwVfsmdQBI=",
+ "math.js": "sha256-74itLw3D+jssD+maMpMdrGuWygYdvWMm6MVOGb7rYSU=",
+ "tech.js": "sha256-9xdPZleMLisCVSceFfSnJRbqrqxEZof7ydLjLDsim78=",
+ "lit.js": "sha256-jvmpXMKVVzkpkZa3mSi6ag8M1Ca4zb33vWO4B7LJ1Zw=",
+ "eng.js": "sha256-7gVAg/Xjc4+zSsG9ziZSbc3aXPbn1yKSxq12kgfvzc0=",
+ "hist.js": "sha256-KsZ07QnUxyYa6v+oDIOovDYYZQGt0bKxx3V1pAO1la8=",
+ "sci.js": "sha256-LrKDAMRbGyMiR3zavuMr8wbHPtO/f7iyZzcUr6c5xMw=",
  "manifest.webmanifest": "sha256-VgNEoQOJhGBBjZBsh/zpH9iL2vFRgS90+zgG7OWo35I=",
  "shrift/rubik-cyrillic-wght-normal.woff2": "sha256-NfALCRPnB4ILMkzxbgikNiOBXXeiiafP+tNGJuN0ASY=",
  "shrift/rubik-latin-wght-normal.woff2": "sha256-F0WXsxZKhg2hB+jSZPwoD10AZxWMYiVMUpS2OKbi6W8=",
