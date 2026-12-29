@@ -41,7 +41,7 @@ const HTML=`<style>
 .res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:12px 0}
 .res div{grid-column:1/-1;height:12px;border-radius:6px;background:#eadfca;overflow:hidden;margin-bottom:8px}.res div i{display:block;height:100%;background:var(--blue)}
 /* поле с рисунком и ползунок */
-.pic{display:block;width:100%;background:#e8f3f4;border-radius:16px}
+.pic{display:block;width:100%;background:#e8f3f4;border-radius:16px}.tik{animation:tik .5s both cubic-bezier(.2,1.500,.4,1);transform-box:fill-box;transform-origin:50% 50%}@keyframes tik{0%{transform:scale(.8);opacity:0}}
 .pic text{font-family:Rubik,sans-serif;fill:#15323a}
 .sl{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;gap:10px;align-items:center;margin-top:10px}
 .sl button,.pad button{height:50px;border-radius:14px;background:#1d7f9f;color:#fff;font-size:26px;font-weight:700;line-height:1;padding:0}
@@ -125,7 +125,7 @@ return(p==1?'<path d="M150 214h100v14h-100z" fill="#f0bd76"/><path d="M178 214v1
 const wall=(a,b,c)=>`<path d="M-600-600h1600v900h-1600z" fill="${a}"/><path d="M-600 206h1600v100h-1600z" fill="${b}"/>${c}`;
 function scene(o={}){Object.assign(view,o);const v=view;
 const who=`<g class="${v.happy?'hop':'live l2'}">${WHO[v.who](v.happy)}</g>`;
-put(`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">`+(th?wall('#f2c9a0','#c98f62',`<path d="M-600-600h1600v806h-1600z" fill="#7fc0b4"/><path d="M-600 200h1600v8h-1600z" fill="#fffaf1"/>
+put(`<svg data-m="${th?'dom':'masterskaya'}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">`+(th?wall('#f2c9a0','#c98f62',`<path d="M-600-600h1600v806h-1600z" fill="#7fc0b4"/><path d="M-600 200h1600v8h-1600z" fill="#fffaf1"/>
 <rect x="140" y="28" width="96" height="92" rx="8" fill="#fffaf1"/><rect x="148" y="36" width="80" height="76" fill="#bfe9f2"/><path d="M148 96q22-18 42-4q18-14 38 0v20h-80z" fill="#8fc96a"/><circle cx="212" cy="54" r="10" fill="#ffc438"/><path d="M186 36h4v76h-4z" fill="#fffaf1"/>
 <rect x="252" y="30" width="104" height="30" rx="9" fill="#fffaf1"/><path d="M262 50h84" stroke="#b9ccd0" stroke-width="4" stroke-linecap="round"/><circle cx="344" cy="40" r="3" fill="#5fbf5a"/>
 <path d="M132 206v-44q0-12 12-12h92q12 0 12 12v44z" fill="#d92b57"/><path d="M124 210v-30q0-8 9-8t9 8v14h96v-14q0-8 9-8t9 8v30z" fill="#a81d42"/>
@@ -293,17 +293,17 @@ const tapSvg=(e,fn)=>{e.onclick=fn;e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '
 
 /* штангенциркуль: g раствор в мм, body рисунок детали */
 const PX=6,X0=54;
-const caliper=(m,g,body,touch,big)=>{const x=X0+g*PX,col='#54646b',e=x+16+84>338?x-90:x+16;
+const caliper=(m,g,body,touch,big)=>{const x=X0+g*PX,col='url(#t-tm)',e=x+16+84>338?x-90:x+16;
 const scr=`<rect x="${e}" y="${m=='in'?93:33}" width="84" height="40" rx="7" fill="#23333a"/><rect x="${e+6}" y="${m=='in'?99:39}" width="72" height="28" rx="4" fill="#9ff0c8"/><text x="${e+42}" y="${m=='in'?120:60}" text-anchor="middle" font-size="20" font-weight="800">${z(g)}</text>`;
-const y=m=='in'?100:40,bar=`<path d="M20 ${y}h316v24h-316z" fill="#c3d0d4"/><path d="${Array.from({length:30},(_,i)=>`M${X0+i*9} ${y+24}v-${i%5?6:12}`).join('')}" stroke="#54646b" stroke-width="1.5"/>`;
-return m=='in'?`${body}${bar}<path d="M${X0} 124h-22v-24l10-66q6-8 12-2z" fill="${col}"/><path d="M${x} 132h20v-32l-8-66q-6-8-12-2z" fill="#d92b57"/>${scr}${touch?`<path d="M${X0-14} 44l-8 0M${x+14} 44h8" stroke="#ffc438" stroke-width="5" stroke-linecap="round"/>`:''}`
-:`${body}${bar}<path d="M${X0} 40v110l-12-18q-10-8-10-24v-68z" fill="${col}"/><path d="M${x} 32v118l12-18q8-8 8-24v-76z" fill="#d92b57"/>${scr}`};
+const y=m=='in'?100:40,bar=`<defs><linearGradient id="t-st" x2="0" y2="1"><stop offset="0" stop-color="#eef4f6"/><stop offset="0.45" stop-color="#c3d0d4"/><stop offset="1" stop-color="#93a5ab"/></linearGradient><linearGradient id="t-tm" x2="1" y2="0"><stop offset="0" stop-color="#7d9098"/><stop offset="0.5" stop-color="#54646b"/><stop offset="1" stop-color="#3a484e"/></linearGradient><linearGradient id="t-kr" x2="1" y2="0"><stop offset="0" stop-color="#f04a76"/><stop offset="0.5" stop-color="#d92b57"/><stop offset="1" stop-color="#a81d42"/></linearGradient><linearGradient id="t-de" x2="0" y2="1"><stop offset="0" stop-color="#ffdca0"/><stop offset="0.12" stop-color="#f3bf78"/><stop offset="1" stop-color="#d99a55"/></linearGradient></defs><path d="M20 ${y}h316v24h-316z" fill="url(#t-st)"/><path d="${Array.from({length:30},(_,i)=>`M${X0+i*9} ${y+24}v-${i%5?6:12}`).join('')}" stroke="#54646b" stroke-width="1.5"/>`;
+return m=='in'?`${body}${bar}<path d="M${X0} 124h-22v-24l10-66q6-8 12-2z" fill="${col}"/><path d="M${x} 132h20v-32l-8-66q-6-8-12-2z" fill="url(#t-kr)"/>${scr}${touch?`<path d="M${X0-14} 44l-8 0M${x+14} 44h8" stroke="#ffc438" stroke-width="5" stroke-linecap="round"/>`:''}`
+:`${body}<path d="M20 66h316v5h-316z" fill="#0d4d55" opacity=".14"/>${bar}<path d="M${X0} 40v110l-12-18q-10-8-10-24v-68z" fill="${col}"/><path d="M${x} 32v118l12-18q8-8 8-24v-76z" fill="url(#t-kr)"/>${scr}${touch?`<g class="tik" stroke="#ffc438" stroke-width="4" stroke-linecap="round"><path d="M${X0-20} 88l-12-7M${X0-20} 104h-14M${X0-20} 120l-12 7M${x+20} 88l12-7M${x+20} 104h14M${x+20} 120l12 7"/></g>`:''}`};
 
 const UI={
 say(){$('w').append(btn(T.btn,next))},
 
 cal(){const inn=T.m=='in',v=T.v,lo=inn?5:0,hi=inn?v:v+11;let g=inn?6:hi,done=false;
-const body=()=>inn?`<path d="M-4 22h${X0+4}v56h-${X0+4}zM${X0+v*PX} 22h${344-X0-v*PX}v56h-${344-X0-v*PX}z" fill="#f0bd76"/><path d="M-4 66h${X0+4}v12h-${X0+4}zM${X0+v*PX} 66h${344-X0-v*PX}v12h-${344-X0-v*PX}z" fill="#c98350"/>`:`<path d="M${X0} 78h${v*PX}v82h-${v*PX}z" fill="#f0bd76"/><path d="M${X0+v*PX*.3} 78q8 40 0 82M${X0+v*PX*.66} 78q-8 40 0 82" fill="none" stroke="#c98350" stroke-width="3"/>`;
+const body=()=>inn?`<path d="M-4 22h${X0+4}v56h-${X0+4}zM${X0+v*PX} 22h${344-X0-v*PX}v56h-${344-X0-v*PX}z" fill="#f0bd76"/><path d="M-4 66h${X0+4}v12h-${X0+4}zM${X0+v*PX} 66h${344-X0-v*PX}v12h-${344-X0-v*PX}z" fill="#c98350"/>`:`<path d="M${X0} 78h${v*PX}v82h-${v*PX}z" fill="url(#t-de)"/><path d="M${X0+v*PX*.3} 78q8 40 0 82M${X0+v*PX*.66} 78q-8 40 0 82" fill="none" stroke="#c98350" stroke-width="3"/>`;
 $('w').innerHTML=`<svg class="pic" viewBox="0 0 340 166" role="img" aria-label="Штангенциркуль"></svg><div class="sl"><button data-q="-1" aria-label="Сдвинуть">−</button><input type="range" min="${lo}" max="${inn?r1(v+6):hi}" step="0.1" value="${g}" aria-label="Подвижная губка"><button data-q="1" aria-label="Раздвинуть">+</button></div>`;
 const r=$('w').querySelector('input'),touch=()=>g==v;
 const set=n=>{if(done)return;const was=touch();g=r1(inn?Math.max(lo,Math.min(n,v)):Math.min(hi,Math.max(n,v)));r.value=g;if(touch()&&!was)Zvuk.knock();clr();draw()};

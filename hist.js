@@ -164,7 +164,7 @@ mammoth:h=>`<path d="M286 236v-50q4-46 52-48q50 2 52 50v48h-20v-24h-18v24h-26v-2
 giant:h=>{const a=h?'#e6f7fb':'#8fc9de',b=h?'#bfe3ee':'#4f95b3';return`<path d="M286 236l-8-60 14-34-6-30 22 14 10-34 20 24 18-28 10 34 24-12-8 32 14 36-10 58z" fill="${a}"/><path d="M356 88l10 34 24-12-8 32 14 36-10 58h-28l12-60-18-40z" fill="${b}"/><path d="M296 180l16 14-8 24M330 196l10 26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${face(334,146,h)}${h?'<path d="M300 236q34-14 72 0z" fill="#7ad4ee"/>':'<path d="M312 130l14 7M356 130l-14 7" stroke="#15323a" stroke-width="4" stroke-linecap="round"/><path d="M322 176l4 12 5-12zM338 176l4 12 5-12z" fill="#fff"/>'}`}};
 let th=0,view={who:'turtle',happy:false,n:0};
 const put=h=>{const s=$('scene');s.querySelector(':scope>svg')?.remove();s.insertAdjacentHTML('afterbegin',h)};
-const svg=x=>`<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">${x}</svg>`;
+const svg=x=>`<svg data-m="${th?'peshchera':'pustynya'}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">${x}</svg>`;
 const who=()=>`<g class="${view.happy?'hop':'live l2'}">${WHO[view.who](view.happy)}</g>`;
 function desert(){put(svg(`<defs><linearGradient id="hs" x2="0" y2="1"><stop stop-color="#f59a63"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient></defs>
 <path d="M-600-700h1600v720h-1600z" fill="#f59a63"/><path d="M-600 0h1600v230h-1600z" fill="url(#hs)"/><circle cx="222" cy="62" r="26" fill="#fff1cf"/>
