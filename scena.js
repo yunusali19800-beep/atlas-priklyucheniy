@@ -60,6 +60,7 @@ const CSS=`
 .z-float{animation:z-float 7s infinite ease-in-out}@keyframes z-float{50%{transform:translate(8px,-14px)}}
 .z-flag{animation:z-sway 2.400s infinite ease-in-out}
 .z-meteor{animation:z-met 9s infinite}@keyframes z-met{0%,90%{transform:translate(0,0);opacity:0}92%{opacity:1}100%{transform:translate(-260px,113px);opacity:0}}
+#world #panel{overflow-x:hidden}
 /* правая половина: появление заданий, отклик кнопок и ответов */
 #w.z-nov>*{animation:z-vverx .42s both cubic-bezier(.2,.9,.3,1.200)}#w.z-nov>:nth-child(2){animation-delay:.06s}#w.z-nov>:nth-child(3){animation-delay:.12s}#w.z-nov>:nth-child(n+4){animation-delay:.18s}
 @keyframes z-vverx{from{transform:translateY(22px) scale(.97);opacity:0}}
