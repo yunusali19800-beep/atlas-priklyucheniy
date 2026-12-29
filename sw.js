@@ -1,12 +1,12 @@
 /* Работа без интернета. Список FILES пишет sobrat.py, руками его не менять.
    У каждого файла отпечаток: если сайт отдал не ту версию, обновление не ставится и повторится позже. */
 /*spisok*/const FILES={
- "index.html": "sha256-Awb3kRbSriKrE0ltSitLEW7FVb7dzWiw4pCUzUJKESg=",
+ "index.html": "sha256-HxDuJu/bPUBx858tnLiAs9mMdaCaNtZK96DT8b9R/tY=",
  "scena.js": "sha256-ddoE3Njzy6uRRlo8RYb6qMsXNmHvnbDOqarEqYe0BJw=",
  "math.js": "sha256-z5CNjLlhtQuf20MMh74+YwU90Y+HuiOezB00TiuRVuc=",
  "tech.js": "sha256-M/xZjgbYI7wxkBH8fUfwJHmpFkAE0jGdetZKAKgQ378=",
  "lit.js": "sha256-7N9eTVZ17xLcinreCR9Oj1DIx9svt7h6lkm/t+5CEMM=",
- "eng.js": "sha256-amEnC18o9Y7qewMbUJeC9HLI3rmfwfZzfRIALfqxROc=",
+ "eng.js": "sha256-uWIy5lMg2oI+FfCe+m/6dkBT1MRIBQtDDEHIP3D6mYg=",
  "hist.js": "sha256-5YR33hDQhRuPzPpUoYVijw9Etyk54q9rYR2Q/nPeQMo=",
  "sci.js": "sha256-zB8O7pvLWvJ19zGSuT3381o3eiHwAE26+QdVZ4WuVZI=",
  "manifest.webmanifest": "sha256-VgNEoQOJhGBBjZBsh/zpH9iL2vFRgS90+zgG7OWo35I=",
