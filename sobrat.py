@@ -2,7 +2,7 @@
 Новый файл игры (мир, картинка, звук) добавить в FILES."""
 import base64, hashlib, json, pathlib, re
 ROOT = pathlib.Path(__file__).parent
-FILES = ['index.html', 'math.js', 'hist.js', 'sci.js', 'manifest.webmanifest',
+FILES = ['index.html', 'math.js', 'tech.js', 'lit.js', 'eng.js', 'hist.js', 'sci.js', 'manifest.webmanifest',
          'shrift/rubik-cyrillic-wght-normal.woff2', 'shrift/rubik-latin-wght-normal.woff2',
          'znachki/180.png', 'znachki/192.png', 'znachki/512.png', 'znachki/512-maska.png']
 h = {f: 'sha256-' + base64.b64encode(hashlib.sha256((ROOT / f).read_bytes()).digest()).decode() for f in FILES}
