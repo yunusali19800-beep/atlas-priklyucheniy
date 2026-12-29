@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Атлас приключений</title>
+<meta name="claude:search" content="Обучающая игра для 6 класса по школьным предметам. На морской карте шесть островов: математика, естественные науки, история, литература, английский и технология. Кот на кораблике плывёт к выбранному острову. Открыт мир математики с уроками про отношения и дроби, остальные острова готовятся. Рисованная карта, звуки моря, тренажёр, учебное приключение.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Обучающая игра для 6 класса: каждый школьный предмет — свой остров.">
+<meta name="theme-color" content="#17899a">
+<meta name="apple-mobile-web-app-title" content="Атлас">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="znachki/192.png">
+<link rel="apple-touch-icon" href="znachki/180.png">
+<style>
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(shrift/rubik-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+20,U+A0,U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:Rubik;font-weight:300 900;font-display:swap;src:url(shrift/rubik-latin-wght-normal.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+:root{color-scheme:light;--wall:#12666f;--ink:#15323a;--paper:#fffaf1;--red:#d92b57;--blue:#2f9fc4;--gold:#ffc438;--line:#e3d8c4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0f6f80;color:var(--ink);font:17px/1.45 Rubik,"Trebuchet MS",sans-serif;overflow:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+#world{height:100%}
+
+/* ---------- главный экран ---------- */
+#atlas{height:100%;display:flex;flex-direction:column;background:linear-gradient(#17899a,#0d6475)}
+.a-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 4px;color:#fff}
+.a-top h1{margin:0;flex:1;font-size:clamp(20px,6vw,40px);line-height:1.05;font-weight:800}
+.z-btn,#a-tel{flex:none;width:46px;height:46px;border-radius:14px;background:#0b5462;color:#fff;display:grid;place-items:center;padding:0}
+.z-btn svg,#a-tel svg{width:26px;height:26px}.z-btn .z-off,.z-btn.off .z-on{display:none}.z-btn.off .z-off{display:block}
+#a-sea{flex:1;min-height:0;overflow:hidden auto;position:relative}
+#a-map{position:relative;min-height:100%;max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(132px,1fr);gap:4px 10px;padding:14px 12px 22px;isolation:isolate}
+.isle{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;background:none;color:#fff;padding:0;border-radius:24px;line-height:1.15;transform:translateY(-6px)}
+.isle:nth-of-type(even){transform:translateY(8px)}
+.isle svg{flex:1 1 0;height:0;width:100%;min-height:84px;overflow:visible}
+.isle b,.isle span{text-shadow:0 0 5px #127385,0 0 5px #127385,0 0 5px #127385}.isle b{font-size:17px;font-weight:700}.isle span{font-size:14px;color:#d8f1f3}
+.isle .in{transform-origin:50% 75%;transform-box:view-box}
+.isle:active .in{transform:scale(.95)}
+.isle.jump .in{animation:jump .6s}
+.isle.open b{color:var(--gold)}
+#a-road,#a-water{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#a-road path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 13;opacity:.55}
+#a-water i{position:absolute;width:34px;height:9px;background:none;opacity:.35;animation:wave 5s infinite ease-in-out}
+#a-water svg{display:block;width:100%;height:100%}
+#a-ship{position:absolute;z-index:3;left:0;top:0;width:74px;height:78px;margin:-62px 0 0 -37px;pointer-events:none;transition:transform 1s cubic-bezier(.45,.05,.35,1)}
+#a-ship.still{transition:none}
+#a-ship>div{transition:transform .25s}#a-ship svg{display:block;width:100%;height:100%;overflow:visible;animation:bob 3s infinite ease-in-out;transform-origin:50% 90%}
+#a-fish{position:absolute;z-index:1;width:36px;height:30px;opacity:0;pointer-events:none}
+#a-fish.go{animation:fish 1.3s ease-in-out}
+.a-cloud{position:absolute;z-index:4;pointer-events:none;width:150px;opacity:.28;left:0;animation:drift 60s infinite linear}
+#a-card{flex:none;background:var(--paper);border-radius:22px 22px 0 0;padding:14px 16px 18px;position:relative;z-index:5}
+#a-card>div{max-width:560px;margin:auto}
+#a-card.pop>div{animation:pop .3s}
+#a-card h2{margin:0;font-size:22px;line-height:1.15;font-weight:800}#a-card p{margin:3px 0 0}
+.a-go{display:block;width:100%;min-height:54px;border-radius:16px;background:var(--red);color:#fff;font-weight:700;font-size:19px;line-height:1.15;box-shadow:0 4px 0 #9d1a3b;margin-top:11px;padding:6px 14px}
+.a-go:active{transform:translateY(3px);box-shadow:0 1px 0 #9d1a3b}
+/* ---------- окно «На телефон» ---------- */
+#a-dlg{border:0;border-radius:22px;background:var(--paper);color:var(--ink);padding:18px 16px 20px;width:min(440px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto}
+#a-dlg::backdrop{background:#0d4d55cc}
+#a-dlg header{display:flex;align-items:center;gap:8px}#a-dlg h2{flex:1;margin:0;font-size:22px;line-height:1.15;font-weight:800}
+#a-dlg h3{margin:18px 0 4px;font-size:18px;font-weight:700}#a-dlg p{margin:0 0 8px}
+#d-x{width:46px;height:46px;border-radius:14px;background:#efe4cf;font-size:24px;line-height:1}
+#d-code,#d-in{display:block;width:100%;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);padding:10px 12px;font:700 18px/1.4 Rubik,sans-serif;color:var(--ink);letter-spacing:.04em;resize:none;text-align:center}
+#d-in{box-shadow:inset 0 0 0 2px var(--blue)}
+#d-msg{margin:10px 0 0!important;font-weight:700}
+#a-wipe{position:fixed;inset:0;z-index:20;background:#0d4d55;pointer-events:none;display:none}
+#a-wipe.in{display:block;animation:wipe .45s forwards ease-in}#a-wipe.out{display:block;animation:fade .3s forwards}
+@media(min-width:760px){#a-map{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;padding:24px 24px 34px}.isle b{font-size:20px}.isle span{font-size:16px}.a-top{padding:16px 28px 4px}}
+
+@keyframes bob{0%,100%{transform:rotate(-4deg) translateY(1px)}50%{transform:rotate(4deg) translateY(-4px)}}
+@keyframes wave{50%{transform:translateX(16px);opacity:.12}}
+@keyframes drift{from{transform:translateX(-170px)}to{transform:translateX(1300px)}}
+@keyframes jump{30%{transform:translateY(-12px) scale(1.04)}60%{transform:translateY(2px) scale(1.03,.97)}}
+@keyframes fish{0%{transform:translate(-22px,18px) rotate(-50deg);opacity:0}15%{opacity:1}50%{transform:translate(0,-26px) rotate(0)}85%{opacity:1}100%{transform:translate(22px,18px) rotate(55deg);opacity:0}}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+@keyframes wipe{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150% at var(--x) var(--y))}}
+@keyframes fade{to{opacity:0}}
+@keyframes i-up{to{transform:translateY(-22px);opacity:0}}
+@keyframes i-spin{to{transform:rotate(360deg)}}
+@keyframes i-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes i-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes i-glow{50%{opacity:.45}}
+@keyframes i-mist{0%,100%{transform:translateX(-7px)}50%{transform:translateX(9px)}}
+.i-up{animation:i-up 2s infinite linear}.i-spin,.i-sway,.i-float{transform-box:fill-box;transform-origin:50% 50%}
+.i-spin{animation:i-spin 9s infinite linear}.i-orb{animation:i-spin 11s infinite linear;transform-origin:100px 66px;transform-box:view-box}
+.i-sway{animation:i-sway 4s infinite ease-in-out;transform-origin:50% 100%}.i-float{animation:i-float 4s infinite ease-in-out}
+.i-glow{animation:i-glow 3s infinite}.i-mist{animation:i-mist 9s infinite ease-in-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.a-cloud{display:none}}
+</style></head><body>
+<div id="atlas">
+<header class="a-top"><h1>Атлас приключений</h1><button id="a-tel" aria-label="На телефон: установка и перенос прогресса"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 6.500v8M8.800 11.500l3.200 3.200 3.200-3.200M11 18.500h2"/></svg></button><button id="a-snd" class="z-btn"></button></header>
+<main id="a-sea"><div id="a-map"><div id="a-water" aria-hidden="true"></div><svg id="a-road" aria-hidden="true"><path/></svg>
+<div class="a-cloud" style="top:9%" aria-hidden="true"><svg viewBox="0 0 150 60"><path d="M22 52q-22 0-20-17q3-14 20-13q8-22 32-20q20 1 26 17q14-9 27 1q9-2 20 5q22 0 21 14q-1 13-20 13z" fill="#fff"/></svg></div>
+<div class="a-cloud" style="top:62%;animation-duration:85s;animation-delay:-40s;width:110px" aria-hidden="true"><svg viewBox="0 0 150 60"><path d="M22 52q-22 0-20-17q3-14 20-13q8-22 32-20q20 1 26 17q14-9 27 1q9-2 20 5q22 0 21 14q-1 13-20 13z" fill="#fff"/></svg></div>
+<div id="a-fish" aria-hidden="true"><svg viewBox="0 0 36 30"><path d="M4 15q12-14 24 0q-12 14-24 0z" fill="#ffc438"/><path d="M6 15l-6-8v16z" fill="#f08a4b"/><circle cx="22" cy="13" r="2" fill="#15323a"/></svg></div>
+<div id="a-ship" class="still" aria-hidden="true"><div><svg viewBox="0 0 90 96"><path d="M56 6h4v64h-4z" fill="#7a4326"/><path d="M60 8q28 18 24 46q-12 4-24 2z" fill="#d92b57"/><path d="M60 8q14 20 12 48q-6 1-12 0z" fill="#ef5179"/><path d="M58 0l-15 5 15 5z" fill="#ffc438"/>
+<path d="M20 74q-3-22 13-24q17 2 14 24z" fill="#3d3a4c"/><path d="M18 34l-4-14 12 7zM48 34l4-14-12 7z" fill="#4c485e"/><ellipse cx="33" cy="40" rx="17" ry="14" fill="#4c485e"/><circle cx="27" cy="39" r="3.6" fill="#fff"/><circle cx="39" cy="39" r="3.6" fill="#fff"/><circle cx="28" cy="39.5" r="1.8" fill="#15323a"/><circle cx="40" cy="39.5" r="1.8" fill="#15323a"/><path d="M29 45q4 5 8 0" fill="none" stroke="#f2a3b3" stroke-width="2" stroke-linecap="round"/><path d="M15 31q18-9 36 0l-4 3q-14-6-28 0z" fill="#d92b57"/><path d="M22 28q3-17 17-23q-2 10 5 23q-11-3-22 0z" fill="#d92b57"/>
+<path d="M4 66h82q-4 24-20 24h-42q-16 0-20-24z" fill="#9a5a34"/><path d="M4 66h82l-2 8h-78z" fill="#c98350"/><path d="M14 84q31 8 62 0l-8 6h-46z" fill="#7a4326"/></svg></div></div>
+</div></main>
+<section id="a-card" aria-live="polite"><div></div></section>
+</div>
+<dialog id="a-dlg" aria-labelledby="d-h"><header><h2 id="d-h">На телефон</h2><button id="d-x" aria-label="Закрыть">×</button></header>
+<section id="d-inst" hidden><h3>Поставить значок</h3><p id="d-how"></p><button id="d-put" class="a-go" hidden>Поставить на телефон</button></section>
+<section id="d-out"><h3>Забрать прогресс отсюда</h3><p>Скопируй код и вставь его там, где будешь играть дальше.</p><textarea id="d-code" rows="2" readonly aria-label="Код прогресса"></textarea><button id="d-copy" class="a-go">Скопировать код</button></section>
+<section><h3>Вставить прогресс сюда</h3><p>Пройденное здесь не сотрётся.</p><textarea id="d-in" rows="2" aria-label="Код с другого телефона" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Код с другого телефона"></textarea><button id="d-go" class="a-go">Перенести</button><p id="d-msg" role="status"></p></section></dialog>
+<div id="world" hidden></div><div id="a-wipe" aria-hidden="true"></div>
+
+<script>
+/* ---------- звук: всё создаётся кодом, файлов нет. Общий для всех миров ---------- */
+const Zvuk=(()=>{let ac,out,on=true,sea,timer,buf;
+try{on=localStorage.getItem('atlas-zvuk')!=='0'}catch{}
+const ready=()=>{if(!on)return false;try{if(!ac){ac=new AudioContext();out=ac.createDynamicsCompressor();out.connect(ac.destination);buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ac.state!='running')ac.resume().catch(()=>{});return true}catch{return false}};
+const env=(v,s,t,a=.005)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+a);g.gain.exponentialRampToValueAtTime(.0001,s+t);g.connect(out);return g};
+/* нота, похожая на калимбу */
+const note=(f,d=0,t=.7,v=.13)=>{if(!ready())return;const s=ac.currentTime+d;[[1,v,t],[3,v*.18,t*.3]].forEach(([m,vv,tt])=>{const o=ac.createOscillator();o.frequency.value=f*m;o.connect(env(vv,s,tt));o.start(s);o.stop(s+tt)})};
+/* скользящий тон: капли, прыжки, парус */
+const slide=(a,b,t,v=.1,d=0,type='sine')=>{if(!ready())return;const s=ac.currentTime+d,o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(a,s);o.frequency.exponentialRampToValueAtTime(b,s+t);o.connect(env(v,s,t));o.start(s);o.stop(s+t)};
+/* шум: вода, ветер, стук */
+const hiss=(f,t,v,d=0,type='bandpass',a=.02)=>{if(!ready())return;const s=ac.currentTime+d,n=ac.createBufferSource(),q=ac.createBiquadFilter();n.buffer=buf;n.loop=true;q.type=type;q.frequency.value=f;n.connect(q).connect(env(v,s,t,a));n.start(s,Math.random());n.stop(s+t)};
+const seq=(a,st=.1,t=.7,v)=>a.forEach((f,i)=>note(f,i*st,t,v));
+const P=[262,294,330,392,440,523,587,659];
+const Z={
+tap:(f=440)=>note(f,0,.18,.09),
+pour:n=>{hiss(900,.3,.09);[0,.07,.15].forEach((d,i)=>slide(330+25*n+60*i,620+25*n+60*i,.09,.06,d))},
+knock:()=>[0,.17].forEach(d=>{hiss(300,.07,.5,d,'lowpass',.002);slide(190,80,.09,.28,d,'triangle')}),
+yes:()=>seq([523,659,784],.09),
+no:()=>seq([330,262],.13,.45,.09),
+win:()=>{seq([392,523,659,784,1047],.11,.9);seq([523,659,784],0,1.4,.07)},
+sail:()=>{hiss(500,1.1,.07,0,'bandpass',.4);slide(300,520,.25,.04,.05)},
+splash:()=>hiss(1500,.25,.02,1),
+soon:()=>seq([392,330,392],.12,.5,.08),
+tune:m=>seq(m,.1,.8,.11),
+sea(yes){clearInterval(timer);if(sea){const s=sea;sea=null;try{s.g.gain.setTargetAtTime(0,ac.currentTime,.2);s.n.stop(ac.currentTime+1);s.l.stop(ac.currentTime+1)}catch{}}
+if(!yes||!ready())return;const n=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),k=ac.createGain();n.buffer=buf;n.loop=true;q.type='lowpass';q.frequency.value=420;g.gain.value=.035;l.frequency.value=.13;k.gain.value=.02;l.connect(k).connect(g.gain);n.connect(q).connect(g).connect(out);n.start();l.start();sea={n,g,l};
+let i=3;timer=setInterval(()=>{if(document.hidden||Math.random()<.3)return;i=Math.max(0,Math.min(7,i+[-2,-1,1,2][Math.random()*4|0]));note(P[i],0,1.6,.035);if(Math.random()<.35)note(P[(i+2)%8]*2,.25,1.2,.015)},1500)},
+get on(){return on},get playing(){return !!sea},
+hush(h){if(ac)h?ac.suspend().catch(()=>{}):on&&ac.resume().catch(()=>{})},
+flip(){on=!on;try{localStorage.setItem('atlas-zvuk',on?'1':'0')}catch{}if(!on){Z.sea(false);ac?.suspend().catch(()=>{})}Z.paint();if(on)Z.tap(660)},
+paint(){document.querySelectorAll('.z-btn').forEach(b=>{b.classList.toggle('off',!on);b.setAttribute('aria-label',on?'Выключить звук':'Включить звук')})},
+button(b){b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h4l5 4.500v-14l-5 4.500z" fill="currentColor"/><g class="z-on"><path d="M16.500 9q2 3 0 6M19.500 6.500q3.500 5.500 0 11"/></g><path class="z-off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg>';b.addEventListener('click',()=>Z.flip());Z.paint()}};
+document.addEventListener('visibilitychange',()=>Z.hush(document.hidden));
+return Z})();
+/* сюда каждый предмет кладёт свой мир: Miry.<ключ>={mount(корень,{data,go,exit}),unmount(),data(),info}.
+   Прогресс мира: {c:урок или -1, L:[{i:шаг, s:{умение:[с первой попытки, всего]}, d:1 если пройден}]} */
+const Miry={};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- рисунки островов, 200×170, свет слева сверху ---------- */
+const base=(top,lit,dark)=>`<ellipse cx="100" cy="134" rx="98" ry="27" fill="#5cc3cd" opacity=".45" class="i-glow"/><path d="M14 114q-2 40 86 42q88-2 86-42z" fill="${dark}"/><path d="M14 114q-2 40 86 42q-34-6-42-42z" fill="${lit}"/><ellipse cx="100" cy="114" rx="86" ry="23" fill="${top}"/><path d="M22 110q30-17 78-17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".35"/>`;
+const mist='<g class="i-mist" fill="#fff" opacity=".6"><path d="M18 142q-16-2-13-14q4-10 17-8q6-13 22-10q12 2 15 12q14-4 19 6q14 0 13 9q-2 7-14 7z"/><path d="M122 150q-12-1-10-11q4-8 14-6q7-12 21-8q9 3 11 11q14-3 18 5q9 1 8 6q-1 5-10 5z"/></g>';
+const leaf='<path d="M0 0q-3-16 10-22q6 14-10 22z"/>';
+const PIC={
+math:base('#8fc96a','#d9a15f','#a8683b')+`<path d="M34 112v-44h62v44z" fill="#ffe9c4"/><path d="M78 112v-44h18v44z" fill="#e8c48f"/><path d="M83 30h11v34h-11z" fill="#7a4326"/><path d="M26 72l39-44 40 44z" fill="#d92b57"/><path d="M65 28l40 44h-19z" fill="#a81d42"/><rect x="42" y="80" width="17" height="17" rx="8" fill="#ffc438" class="i-glow"/><path d="M66 112v-24q8-8 16 0v24z" fill="#7a4326"/>
+<g fill="#fff" opacity=".8"><circle class="i-up" cx="89" cy="26" r="5"/><circle class="i-up" cx="92" cy="24" r="7" style="animation-delay:1s"/></g>
+<ellipse cx="142" cy="124" rx="34" ry="7" fill="#5f9a45"/><path d="M112 88q-6 38 30 38t30-38z" fill="#2b3338"/><path d="M156 88q3 26-10 38q30-2 26-38z" fill="#1c2226"/><ellipse cx="142" cy="88" rx="32" ry="9" fill="#48545a"/><ellipse cx="142" cy="88" rx="26" ry="6" fill="#ef5179"/><g fill="#ef5179"><circle class="i-up" cx="131" cy="84" r="4"/><circle class="i-up" cx="144" cy="82" r="6" style="animation-delay:.7s"/><circle class="i-up" cx="155" cy="84" r="3.500" style="animation-delay:1.3s"/></g>`,
+sci:base('#7cc79a','#e0c08a','#a88453')+`<g fill="#2f8f62"><path d="M30 112q-14-26 4-40q16 16 4 40z" class="i-sway"/><path d="M168 114q-10-20 4-32q14 14 4 32z" class="i-sway" style="animation-delay:-2s"/></g>
+<ellipse cx="102" cy="124" rx="48" ry="9" fill="#569f77"/><path d="M86 22h30v36q34 16 30 44q-4 22-45 22t-45-22q-4-28 30-44z" fill="#e6fbff" opacity=".8"/><path d="M58 88q22-9 43 0t45 0q3 36-45 36t-43-36z" fill="#38b48b"/><path d="M116 92q18 2 30-4q3 36-45 36q26-8 15-32z" fill="#23866a"/><rect x="80" y="16" width="42" height="9" rx="4.500" fill="#fff"/>
+<g transform="translate(101 92)"><path d="M0 0v-34" stroke="#1f7a4d" stroke-width="5" stroke-linecap="round"/><g fill="#5fbf5a" class="i-sway"><path d="M0-22q-20-2-20-16q18-2 20 16zM0-30q18-2 20-18q-18 0-20 18z"/></g></g>
+<g fill="#c9ffe9"><circle class="i-up" cx="80" cy="108" r="4"/><circle class="i-up" cx="120" cy="112" r="5" style="animation-delay:.8s"/><circle class="i-up" cx="98" cy="114" r="3" style="animation-delay:1.400s"/></g><path d="M68 78q4-9 14-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`,
+hist:base('#f4d28a','#e3ab5c','#b3763a')+`<circle cx="152" cy="34" r="17" fill="#ffc438"/><circle cx="152" cy="34" r="25" fill="#ffc438" opacity=".3" class="i-glow"/>
+<path d="M22 114l64-86 62 86z" fill="#eab765"/><path d="M86 28l62 86h-44z" fill="#b97f3f"/><g stroke="#cf9748" stroke-width="2.500" fill="none"><path d="M36 95h60M50 76h42M64 58h26"/></g><path d="M86 28l-13 18 9 4 8-3 9-1z" fill="#fff1cf"/><path d="M62 114v-15q8-7 16 0v15z" fill="#6b4222"/>
+<path d="M166 118q-7-22-2-40" fill="none" stroke="#8a5a2c" stroke-width="6" stroke-linecap="round"/><g fill="#3f9150" class="i-sway"><path d="M164 78q-24-10-32 8q18-4 32-8zM164 78q-10-20-26-16q8 12 26 16zM164 78q4-20 22-18q-6 14-22 18zM164 78q22-6 26 12q-16-4-26-12z"/></g><path d="M116 122v-14h-4v-5h24v5h-4v14z" fill="#fff1cf"/><path d="M126 122v-14h6v14z" fill="#d9bd84"/>`,
+lit:base('#c79be0','#e8b98a','#a4714f')+`<path d="M44 78h100v42h-100z" fill="#a5623a"/><path d="M116 78h28v42h-28z" fill="#7d4526"/><path d="M44 78q0-34 26-40h100q-26 8-26 40z" fill="#c67c4b"/><path d="M54 74q2-24 20-30h76q-16 10-18 30z" fill="#5d3017"/><path d="M58 78q18-22 42-8q24-14 38 8z" fill="#ffc438" opacity=".9" class="i-glow"/><g fill="#ffc438"><path d="M58 78h7v42h-7zM123 78h7v42h-7z"/><rect x="86" y="84" width="16" height="17" rx="4"/></g><circle cx="94" cy="91" r="3" fill="#5d3017"/>
+<g class="i-float"><path d="M64 34q17-9 32 1q15-10 32-1v32q-17-8-32 2q-15-10-32-2z" fill="#fff"/><path d="M96 35q15-10 32-1v32q-17-8-32 2z" fill="#e6dcef"/><path d="M71 42q9-3 18 1M71 50q9-3 18 1M103 43q9-4 18-1M103 51q9-4 18-1" fill="none" stroke="#9a7fb0" stroke-width="2.500" stroke-linecap="round"/></g>
+<g font-family="Rubik,sans-serif" font-weight="800" font-size="19" fill="#fff"><text x="34" y="52" class="i-float" style="animation-delay:-1s">А</text><text x="148" y="24" class="i-float" style="animation-delay:-2.500s">Б</text><text x="48" y="20" class="i-float" style="animation-delay:-3s">Ы</text></g>`,
+eng:base('#9ad48a','#e6c48b','#a97f4e')+`<path d="M150 116v-64" stroke="#7a4326" stroke-width="6" stroke-linecap="round"/><path d="M130 56h38l9 8-9 8h-38z" fill="#fffaf1"/><path d="M170 78h-36l-8 8 8 8h36z" fill="#ffc438"/><g stroke="#15323a" stroke-width="2.500" stroke-linecap="round"><path d="M138 64h22M140 86h22"/></g>
+<ellipse cx="78" cy="124" rx="50" ry="8" fill="#68a75a"/><path d="M64 66v-9q0-6 6-6h20q6 0 6 6v9" fill="none" stroke="#5d2440" stroke-width="6"/><rect x="34" y="64" width="90" height="58" rx="10" fill="#d92b57"/><path d="M104 64h10q10 0 10 10v38q0 10-10 10h-10z" fill="#a81d42"/><path d="M48 64h8v58h-8zM98 64h8v58h-8z" fill="#ffc438"/><circle cx="77" cy="82" r="10" fill="#7ad4ee"/><path d="M68 80q9 5 18 0" fill="none" stroke="#fff" stroke-width="3"/><rect x="66" y="98" width="24" height="13" rx="3" fill="#fffaf1" transform="rotate(-8 78 104)"/>
+<g class="i-orb"><g transform="translate(100 4)"><path d="M-46 6q22-6 32-5" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><path d="M-14 3q18-8 36-4q7 2 7 5t-7 4h-32z" fill="#fff"/><path d="M2 4l-12 17h9l16-17zM-13 4l-7-12h7l8 9z" fill="#c9dfe6"/></g></g>`,
+tech:base('#a9cf6d','#d8ad72','#94683f')+`<path d="M168 116l-3-64h6l3 64z" fill="#fffaf1"/><g class="i-spin" style="animation-duration:5s"><circle cx="168" cy="50" r="31" fill="none"/><g fill="#fffaf1"><path id="bl" d="M165 50q-6-18 3-31q7 14 3 31z"/><path d="M165 50q-6-18 3-31q7 14 3 31z" transform="rotate(120 168 50)"/><path d="M165 50q-6-18 3-31q7 14 3 31z" transform="rotate(240 168 50)"/></g></g><circle cx="168" cy="50" r="5" fill="#d92b57"/>
+<ellipse cx="84" cy="122" rx="58" ry="9" fill="#7fa648"/><path d="M34 120v-46q50-52 98 0v46z" fill="#c8f0f4" opacity=".85"/><path d="M100 120v-71q18 7 32 25v46z" fill="#8fcfda" opacity=".85"/><g fill="#2f9150"><g transform="translate(62 116) scale(1.500)">${leaf}</g><g transform="translate(60 116) scale(-1.400 1.600)">${leaf}</g></g><path d="M61 118v-30" stroke="#1f7a4d" stroke-width="4" stroke-linecap="round"/><circle cx="61" cy="82" r="8" fill="#ff7a5c" class="i-float"/><path d="M34 120v-46q50-52 98 0v46zM34 84h98M83 48v72" fill="none" stroke="#fff" stroke-width="4"/>
+<g class="i-spin"><circle cx="112" cy="110" r="15" fill="none" stroke="#f08a4b" stroke-width="9" stroke-dasharray="7 4.780"/><circle cx="112" cy="110" r="12" fill="#f08a4b"/><circle cx="112" cy="110" r="5" fill="#7a4326"/></g>`};
+/* ---------- предметы. Новый мир: свой файл и поля file, les, steps, sk, key ----------
+   Порядок предметов, уроков (les) и умений (sk) записан в кодах прогресса: новое добавлять только в конец. */
+const W=[
+{k:'math',hash:'matematika',s:'Математика',n:'Приключения в числах',file:'math.js',tune:[392,494,587],les:['Лавка зелий','Мастерская мостов'],steps:[16,16],key:'math6-otnosheniya',sk:[['mix','eq','red','part'],['frac','whole','truth','ratio','fbar']]},
+{k:'sci',hash:'nauki',s:'Естественные науки',n:'Живая лаборатория',file:'sci.js',les:['Тарелка силы','Путешествие завтрака'],steps:[16,16],key:'atlas-sci',sk:[['group','job','water','plate','chart','label'],['organ','path','gate','blood','model','zoo']],tune:[330,440,554]},
+{k:'hist',hash:'istoriya',s:'История',n:'Хранители времени',file:'hist.js',les:['Город под песком','Пещера у ледника'],steps:[16,16],key:'atlas-hist',sk:[['layer','src','who','word','ages','claim'],['tool','food','people','faith','read','ice']],tune:[294,311,440]},
+{k:'lit',hash:'literatura',s:'Литература',n:'Сундук историй',file:'lit.js',les:['Сундук старых слов','Туесок с секретом'],steps:[16,16],key:'atlas-lit',sk:[['swap','sort','hist','trope','term'],['dial','feel','hero','plot','why','proof']],tune:[523,440,659]},
+{k:'eng',hash:'anglijskij',s:'Английский',n:'Бюро путешествий',file:'eng.js',les:['Бюро погоды','Рюкзак в поход'],steps:[16,16],key:'atlas-eng',sk:[['word','hear','ask','ans','talk'],['gear','do','to','asked']],tune:[440,554,659]},
+{k:'tech',hash:'tehnologiya',s:'Технология',n:'Мастерская изобретателя',file:'tech.js',les:['Дом для скворца','Умный дом'],steps:[16,16],key:'atlas-tech',sk:[['izm','ins','ugl','kod','por'],['bot','fix','tab','voz','inv']],tune:[262,392,330]}];
+$('a-map').insertAdjacentHTML('beforeend',W.map((w,i)=>`<button class="isle ${w.file?'open':''}" data-w="${i}"><svg viewBox="0 0 200 165" aria-hidden="true"><g class="in">${PIC[w.k]}${w.file?'':mist}</g></svg><b>${w.s}</b><span id="a-n${i}">${w.n}</span></button>`).join(''));
+$('a-water').innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*37+9)%92}%;top:${(i*6.100+3)}%;animation-delay:${-i*.7}s"><svg viewBox="0 0 34 9"><path d="M2 6q7-7 15 0t15 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></i>`).join('');
+const isle=[...document.querySelectorAll('.isle')];
+
+/* ---------- корабль и путь ---------- */
+let at=0,busy=false;
+const spot=i=>{const e=isle[i],s=e.firstElementChild,up=i%2?8:-6;d=Math.min(s.clientWidth,s.clientHeight*200/165);return[Math.max(36,e.offsetLeft+e.offsetWidth/2-d*.37),e.offsetTop+up+s.clientHeight*.9,Math.max(54,Math.min(96,d*.4))]};
+let pos=[0,0];
+const place=(i,still)=>{const [x,y,w]=spot(i),s=$('a-ship');s.style.width=w+'px';s.style.height=w*1.06+'px';s.style.margin=`${-w*.84}px 0 0 ${-w/2}px`;s.classList.toggle('still',!!still);if(!still)s.firstElementChild.style.transform=x<pos[0]?'scaleX(-1)':'';s.style.transform=`translate(${x}px,${y}px)`;pos=[x,y];at=i};
+const road=()=>{const p=isle.map(e=>[e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight*.45]);$('a-road').firstElementChild.setAttribute('d',p.map(([x,y],i)=>{if(!i)return`M${x} ${y}`;const [a,b]=p[i-1];return`Q${(a+x)/2+(y-b)*.12} ${(b+y)/2+28} ${x} ${y}`}).join(''))};
+const lay=new ResizeObserver(()=>{if($('atlas').hidden)return;road();place(at,true)});lay.observe($('a-map'));
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+
+/* ---------- прогресс и нижняя карточка ---------- */
+let kept={},world=null,here=null;
+const good=p=>p&&p.s&&p.i>=0;
+const saved=w=>{try{const o=JSON.parse(localStorage.getItem(w.key));if(o&&o.L)return o;if(w.k=='math'){const p=JSON.parse(localStorage.getItem('lavka-otnosheniya-1'));if(good(p))return{c:-1,L:[p]}}}catch{}return kept[w.k]};
+const last=()=>{try{return localStorage.getItem('atlas-gde')}catch{return kept.gde}};
+/* уроки мира: n имя, i номер, p прогресс, mid начат, done пройден */
+const les=w=>{const o=saved(w);return w.les.map((n,i)=>{const p=o&&good(o.L[i])?o.L[i]:{i:0},end=w.steps[i]-1;return{n,i,p,mid:p.i>0&&p.i<end,done:!!p.d||p.i>=end}})};
+const card=(h,p,b,fn)=>{const c=$('a-card').firstElementChild;c.innerHTML='<h2></h2><p></p>';c.children[0].textContent=h;c.children[1].textContent=p;if(b){const e=document.createElement('button');e.className='a-go';e.id='a-go';e.textContent=b;e.onclick=fn;c.append(e)}$('a-card').classList.remove('pop');void $('a-card').offsetWidth;$('a-card').classList.add('pop')};
+function home(){const open=W.filter(w=>w.file).map(w=>({w,x:W.indexOf(w),L:les(w)}));
+open.forEach(({w,x,L})=>{const d=L.filter(l=>l.done).length;$('a-n'+x).textContent=d?`Пройдено уроков: ${d} из ${L.length}`:w.n});
+/* сначала остров, где играли в последний раз */
+const g=last();open.sort((a,b)=>(b.w.k==g)-(a.w.k==g));
+const all=open.flatMap(({w,x,L})=>L.map(l=>({...l,w,x}))),mid=all.find(l=>l.mid),nw=all.find(l=>!l.p.i&&!l.done);
+if(mid)card('С возвращением!',`${mid.w.s}, урок «${mid.n}», шаг ${mid.p.i+1} из ${mid.w.steps[mid.i]}.`,'Продолжить',()=>sail(mid.x,mid.i));
+else if(nw&&all.some(l=>l.done))card('Плывём дальше?',`${nw.w.s}, следующий урок: «${nw.n}».`,'В путь',()=>sail(nw.x,nw.i));
+else if(nw)card('Куда плывём?',open.length>1?'Кот-ученик уже на борту. Выбери любой остров или начни с математики.':'Кот-ученик уже на борту. Первый остров: лавка зелий, где не хватает помощника.','Начать приключение',()=>sail(0,0));
+else card('Все открытые уроки пройдены!','Их можно пройти ещё раз, задания будут новые.','На остров математики',()=>sail(0))}
+async function sail(i,go){if(busy)return;busy=true;const w=W[i];if(at!=i||w.file)Zvuk.sail();const far=at!=i;place(i);
+$('a-ship').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
+await wait(far?950:150);isle[i].classList.remove('jump');void isle[i].offsetWidth;isle[i].classList.add('jump');Zvuk.tune(w.tune);
+if(!w.file){busy=false;return card(w.n,w.soon+' Остров ещё в тумане, скоро откроется.','К открытому острову',()=>{home();sail(0)})}
+await wait(420);const r=isle[i].getBoundingClientRect(),z=$('a-wipe');z.style.setProperty('--x',r.x+r.width/2+'px');z.style.setProperty('--y',r.y+r.height*.4+'px');z.className='in';await wait(450);
+await enter(w,go);z.className='out';await wait(300);z.className='';busy=false;if(world&&location.hash!='#'+w.hash)sync()}
+
+/* ---------- вход в мир и выход ---------- */
+const load=w=>Miry[w.k]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=w.file;s.onload=()=>Miry[w.k]?ok():no();s.onerror=()=>{s.remove();no()};document.head.append(s)});
+async function enter(w,go){try{await load(w);world=Miry[w.k];here=w;kept.gde=w.k;try{localStorage.setItem('atlas-gde',w.k)}catch{}$('atlas').hidden=true;$('world').hidden=false;Zvuk.sea(false);world.mount($('world'),{data:kept[w.k],go,exit:()=>{location.hash='atlas'}});if(location.hash!='#'+w.hash)location.hash=w.hash}
+catch(e){console.error(e);world=null;leave();at=W.indexOf(w);place(at,true);card('Остров не загрузился','Проверь интернет и попробуй ещё раз. Прогресс на месте.','Ещё раз',()=>sail(W.indexOf(w),go))}}
+function leave(){if(world){kept[here.k]=world.data();world.unmount();world=null}$('world').hidden=true;$('world').replaceChildren();$('atlas').hidden=false;home();road();place(at,true);if(Zvuk.on)Zvuk.sea(true)}
+const sync=()=>{if(busy)return;const w=W.find(w=>w.file&&'#'+w.hash==location.hash);if(w&&w!=(world&&here)){if(world)leave();enter(w)}else if(!w&&world)leave()};addEventListener('hashchange',sync);
+
+/* ---------- код прогресса: 5 бит на знак, в конце 2 знака проверки ----------
+   Знаки без похожих I L O U; русские буквы-двойники при вводе заменяются сами. */
+const AB='0123456789ABCDEFGHJKMNPQRSTVWXYZ',SAME={О:'0',O:'0',I:'1',L:'1',А:'A',В:'B',С:'C',Е:'E',Н:'H',К:'K',М:'M',Р:'P',Т:'T',Х:'X',У:'Y',З:'3'};
+const check=t=>{let h=7;for(const c of t)h=(h*33+AB.indexOf(c))%1021;return AB[h>>5]+AB[h&31]};
+const pack=()=>{let b='';const put=(v,n)=>b+=v.toString(2).padStart(n,'0');put(1,3);let any=false;
+W.forEach((w,x)=>{const o=w.file&&saved(w);if(!o||!o.L.some(p=>good(p)&&(p.i||p.d)))return;any=true;put(x+1,4);put(w.sk.length,5);
+w.sk.forEach((sk,j)=>{const p=good(o.L[j])?o.L[j]:{i:0,s:{}};put(Math.min(p.i,31),5);put(p.d||p.i>=w.steps[j]-1?1:0,1);put(p.i||p.d?sk.length:0,4);
+if(p.i||p.d)sk.forEach(k=>{let [x,y]=p.s[k]||[0,0];if(y>31){x=Math.floor(x*31/y);y=31}put(x,5);put(y,5)})})});
+if(!any)return'';let t='';for(let i=0;i<b.length;i+=5)t+=AB[parseInt(b.slice(i,i+5).padEnd(5,'0'),2)];return(t+check(t)).match(/.{1,4}/g).join('-')};
+/* ответ: [[мир, уроки], ...] */
+const unpack=str=>{const t=[...str.toUpperCase()].map(c=>SAME[c]||c).filter(c=>/[0-9A-ZА-ЯЁ]/.test(c)).join(''),q=t.slice(0,-2);
+if(t.length<5||[...t].some(c=>!AB.includes(c))||check(q)!=t.slice(-2))return null;
+const b=[...q].map(c=>AB.indexOf(c).toString(2).padStart(5,'0')).join('');let z=0;const get=n=>parseInt(b.slice(z,z+=n)||'0',2);
+if(get(3)!=1)return null;const all=[];
+for(let x;z+4<=b.length&&(x=get(4));){const w=W[x-1],L=[];for(let n=get(5),j=0;j<n;j++){const p={i:get(5),s:{}};if(get(1))p.d=1;
+for(let m=get(4),k=0;k<m;k++){const x=get(5),y=get(5),a=w?.sk?.[j]?.[k];if(a&&y&&x<=y)p.s[a]=[x,y]}if(w?.sk?.[j]){p.i=Math.min(p.i,w.steps[j]-1);L.push(p)}}if(L.length)all.push([w,L])}
+return all.length?all:null};
+/* по каждому уроку остаётся тот прогресс, что дальше: перенос ничего не стирает */
+const far=p=>good(p)?(p.d?100:0)+p.i:-1;
+const merge=all=>{let n=0;for(const [w,L] of all){const o=saved(w)||{c:-1,L:[]};let m=0;L.forEach((p,j)=>{if(far(p)>Math.max(0,far(o.L[j]))){o.L[j]=p;m++}});
+for(let j=0;j<o.L.length;j++)o.L[j]??={i:0,s:{}};
+if(m){o.c=-1;kept[w.k]=o;n+=m;try{localStorage.setItem(w.key,JSON.stringify(o))}catch{}}}return n};
+
+/* ---------- окно «На телефон» ---------- */
+const SITE=/\.github\.io$|^localhost$/.test(location.hostname),APP=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1;
+let ask=null;
+const showInst=()=>{$('d-inst').hidden=!SITE||APP;$('d-put').hidden=!ask;
+$('d-how').textContent=IOS?'Открой сайт в Safari, нажми «Поделиться», затем «На экран „Домой“». Прогресс у значка свой: играй сразу через него или перенеси код ниже.':ask?'Игра откроется со значка и будет работать без интернета.':'Открой сайт в Chrome, нажми меню ⋮ и выбери «Добавить на главный экран».'};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;showInst()});addEventListener('appinstalled',()=>{ask=null;$('d-inst').hidden=true});
+$('d-put').onclick=async()=>{const e=ask;ask=null;await e?.prompt();showInst()};
+$('a-tel').onclick=()=>{Zvuk.tap(520);showInst();const c=pack();$('d-out').hidden=!c;$('d-code').value=c;$('d-copy').textContent='Скопировать код';$('d-in').value='';$('d-msg').textContent='';$('a-dlg').showModal()};
+$('d-x').onclick=()=>$('a-dlg').close();$('a-dlg').onclick=e=>{if(e.target==$('a-dlg'))$('a-dlg').close()};
+$('d-copy').onclick=async()=>{const t=$('d-code');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{}}$('d-copy').textContent=ok?'Код скопирован':'Выдели код и скопируй'};
+$('d-go').onclick=()=>{const L=unpack($('d-in').value),m=$('d-msg');if(!L){m.textContent=$('d-in').value.trim()?'В коде есть ошибка. Проверь, весь ли он вставлен.':'Сначала вставь код.';Zvuk.no();return}
+const n=merge(L);home();if(n){m.textContent='Готово! Прогресс перенесён.';Zvuk.yes()}else m.textContent='Здесь пройдено не меньше, менять нечего.'};
+
+/* ---------- работа без интернета и обновление ----------
+   Новая версия включается при запуске, пока ничего не нажато, поэтому урок не прерывает. */
+if(SITE&&'serviceWorker'in navigator){let used=false,turn=false;addEventListener('pointerdown',()=>used=true,{once:true,capture:true});addEventListener('keydown',()=>used=true,{once:true,capture:true});
+const fresh=w=>{if(w&&navigator.serviceWorker.controller&&!used&&!world){turn=true;w.postMessage('obnovit')}};
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(turn){turn=false;if(!used)location.reload()}});
+navigator.serviceWorker.register('sw.js').then(r=>{fresh(r.waiting);r.addEventListener('updatefound',()=>{const w=r.installing;w.addEventListener('statechange',()=>{if(w.state=='installed')fresh(r.waiting)})})}).catch(console.error);
+if(APP)navigator.storage?.persist?.().catch(()=>{})}
+
+isle.forEach((e,i)=>e.onclick=()=>sail(i));
+Zvuk.button($('a-snd'));
+/* браузер разрешает звук только после касания */
+addEventListener('click',()=>{if(!world&&Zvuk.on&&!Zvuk.playing)Zvuk.sea(true)});
+if(!calm)setInterval(()=>{if(world||document.hidden)return;const f=$('a-fish');f.className='';f.style.left=42+Math.random()*12+'%';f.style.top=[31,63,95][Math.random()*3|0]+'%';void f.offsetWidth;f.className='go';if(Zvuk.playing)Zvuk.splash()},7000);
+
+const start=d=>{const A=d&&d.A;kept=A?A.L?{math:A}:A:{};home();const w=W.find(w=>w.file&&'#'+w.hash==location.hash);const g=W.findIndex(w=>w.file&&w.k==last());if(g>0)place(g,true);if(w)enter(w,'last')};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({A:world?{...kept,[here.k]:world.data()}:kept}));hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
