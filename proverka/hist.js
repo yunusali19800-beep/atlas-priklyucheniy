@@ -12,7 +12,7 @@ const bad=async()=>{assert.equal(await $('.fb').count(),1,n);assert.equal(await 
 await g.goto(url);await $('[data-w="2"]').click();await at('l',les);let k=0,wrong2=false;
 for(;;){assert(++k<40);const T=JSON.parse(await g.evaluate(()=>JSON.stringify(__t())));
 assert(await g.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.getElementById('panel').scrollWidth<=document.getElementById('panel').clientWidth),n+': шире экрана');
-assert.deepEqual(await g.evaluate(()=>[...document.querySelectorAll('#panel button')].filter(e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1).map(e=>e.innerText)),[],n+': текст не помещается');
+assert.equal((await g.evaluate(()=>[...document.querySelectorAll('#panel button')].filter(e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1).map(e=>e.innerText+[e.scrollWidth,e.clientWidth,e.scrollHeight,e.clientHeight]))).join('|'),'',n+' '+T.t+': текст не помещается');
 assert(!/undefined|NaN|null/.test(await $('#panel').innerText()),n);
 if(shots&&SHOTS)await g.screenshot({path:`${SHOTS}/${w}_${les}_${String(k).padStart(2,0)}${T.t}.png`});
 if(T.t=='end')break;if(T.t=='say'){await $('#panel .go').click();continue}
@@ -29,20 +29,25 @@ if(T.t=='build'){for(let i=0;i<T.st.length;i++){if(wrong)for(const j of [T.st.le
 if(T.t=='heat'){for(let i=0;i<4;i++)await click('Качнуть');if(wrong){await at('a',0);await bad()}await at('a',1)}
 if(T.t=='plow')for(const i of wrong?[2,2,0,1]:[0,1,2])await at('a',i);
 if(T.t=='forge'){const q=T.goal.flatMap((n,i)=>Array(n).fill(i));if(wrong){await at('z',T.goal.indexOf(0));await bad();await click('Нагреть');await bad()}for(const [j,i] of q.entries()){if(j&&j%3==0){if(wrong&&j==3){await at('z',i);await bad()}await click('Нагреть')}await at('z',i)}}
+if(T.t=='nil'){await click('Ждать разлива');await click('Ждать, пока');if(wrong){await at('n',T.k);await bad()}await at('n',0);if(wrong){await at('n',0);await bad()}await at('n',T.k)}
+if(T.t=='shaduf'){if(wrong){await click('Поднять');await bad();for(let i=0;i<=T.W;i++)await at('t',1);await click('Поднять');await bad();await at('t',-1)}else for(let i=0;i<T.W;i++)await at('t',1);await click('Поднять')}
+if(T.t=='map')for(const x of T.q){if(wrong){await at('z',T.m.z.find(z=>z.id!=x.z&&!T.q.some(y=>y.z==z.id)).id);await bad()}await at('z',x.z)}
+if(T.t=='load'){const n=T.it.length,s=T.it.reduce((a,x)=>a+x.w,0);const m=[...Array(1<<n).keys()].find(m=>T.it.reduce((a,x,i)=>a+(m>>i&1?x.w:0),0)==s/2);if(wrong){await click('В путь');await bad();for(let i=0;i<n;i++)await at('i',i);await click('В путь');await bad();for(let i=0;i<n;i++)if(m>>i&1)await at('i',i)}else for(let i=0;i<n;i++){await at('i',i);if(m>>i&1)await at('i',i)}await click('В путь')}
+if(T.t=='nomes'){for(let i=1;i<5;i++){if(wrong){await click('В поход');await bad()}await at('m',i)}await click('В поход')}
 if(T.t=='tame'){if(wrong){await $('[data-ok="0"]').first().click();await bad()}for(let i=0;i<4;i++){if(wrong&&i==2){await $('[data-ok="0"]').first().click();await bad();i--;wrong2=true}await $('[data-ok="1"]').click();if(wrong&&i==1&&wrong2){wrong2=false;i=2;await $('[data-ok="1"]').click();await $('[data-ok="1"]').click();break}}}
 if(T.t=='share'){const give=async a=>{for(const i of a)await at('p',i);await click('Готово')},one=[0,1,2,3].flatMap(i=>Array(T.k).fill(i));if(wrong){await give(one.map(i=>i==3?0:i));await bad();await click('Собрать');await give([0,...one.slice(0,-1)]);await bad();await click('Собрать')}await give(one)}
 if(T.t=='weave'){if(wrong){await click('Проверить');await bad();await click('Проверить');await bad();assert.equal(await $('.cloth .off').count(),1)}for(const i of T.e)await at('c',i);await click('Проверить')}
 if(T.t=='canal'){assert(T.path.length<=T.n);if(wrong){await at('g',T.b[0]);await bad();const f=[...Array(20).keys()].find(i=>!T.b.includes(i)&&i!=T.s*5&&!T.path.includes(i));if(f!=null){await at('g',f);await bad()}await at('g',T.path[0]);await click('Засыпать')}for(const i of T.path)await at('g',i)}
 if(T.t=='alloy'){if(wrong){await click('Отлить');await bad();await at('t',1);await at('t',1);await click('Отлить');await bad();await at('t',-1)}else await at('t',1);await click('Отлить')}
-assert.equal(await $('.fb.ok').count(),1,n+' '+T.t+' '+T.h);if(shots&&SHOTS&&['dig','chip','sort','order','build','tame','share','weave','canal','alloy','heat','forge','plow'].includes(T.t))await g.screenshot({path:`${SHOTS}/${w}_${les}_${String(k).padStart(2,0)}${T.t}_ok.png`});await click('Дальше')}
+assert.equal(await $('.fb.ok').count(),1,n+' '+T.t+' '+T.h);if(shots&&SHOTS&&['dig','chip','sort','order','build','tame','share','weave','canal','alloy','heat','forge','plow','nil','shaduf','map','load','nomes'].includes(T.t))await g.screenshot({path:`${SHOTS}/${w}_${les}_${String(k).padStart(2,0)}${T.t}_ok.png`});await click('Дальше')}
 assert.equal(k,16);const A=JSON.parse(await g.evaluate(()=>localStorage.getItem('atlas-hist')));assert.equal(A.L[les].d,1);assert.equal(A.L[les].i,15);
 const info=await g.evaluate(()=>Miry.hist.info),s=A.L[les].s;assert.deepEqual(Object.keys(s).sort(),[...info.sk[les]].sort(),'в уроке встречаются все умения');const sum=Object.values(s).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]);assert.deepEqual(sum,wrong?[0,9]:[9,9],n+JSON.stringify(s));
 if(wrong){await click('Потренировать');assert.notEqual(await g.evaluate(()=>__t().t),'end')}
 /* обновление страницы посреди урока не стирает прогресс; выход убирает разметку */
 await $('#map').click();await g.reload();await $('.stop.done').waitFor();await $('#map').click();await $('#atlas').waitFor();assert.equal(await $('#world').innerHTML(),'');
 await x.close();console.log('ок',n)}
-const LES=(process.env.UROKI||'0,1,2,3,4').split(',').map(Number),jobs=[];for(const [w,h] of [[390,844],[360,640],[720,900],[1100,700]])for(const les of LES)for(const wrong of [false,true])jobs.push([w,h,wrong,les,!wrong&&w!=360]);
-for(let i=0;i<35;i++)if(LES.includes(i%5))jobs.push([320+10*(i/5|0),664,(i+(i/5|0))%2==0,i%5]);
+const LES=(process.env.UROKI||'0,1,2,3,4,5,6').split(',').map(Number),jobs=[];for(const [w,h] of [[390,844],[360,640],[720,900],[1100,700]])for(const les of LES)for(const wrong of [false,true])jobs.push([w,h,wrong,les,!wrong&&w!=360]);
+for(let i=0;i<49;i++)if(LES.includes(i%7))jobs.push([320+10*(i/7|0),664,(i+(i/7|0))%2==0,i%7]);
 await Promise.all(Array.from({length:8},async()=>{for(let j;j=jobs.shift();)await run(...j)}));
 /* память телефона закрыта: игра идёт, прогресс берётся из opt.data */
 {const x=await b.newContext({serviceWorkers:'block'}),g=await x.newPage();g.on('pageerror',e=>errs.push(String(e)));await g.goto(url);await g.addScriptTag({url:url+'hist.js'});const r=await g.evaluate(()=>{Object.defineProperty(window,'localStorage',{get(){throw Error('закрыто')}});const w=document.createElement('div');document.body.append(w);Miry.hist.mount(w,{data:{c:1,L:[{i:15,s:{},d:1},{i:4,s:{}}]},go:'last',exit(){}});const t=__t().t,d=Miry.hist.data();Miry.hist.unmount();return[t,d.c,d.L[1].i]});assert.deepEqual(r,['rule2',1,4]);await x.close();console.log('ок без памяти телефона')}
