@@ -7,7 +7,7 @@
  "tech.js": "sha256-9xdPZleMLisCVSceFfSnJRbqrqxEZof7ydLjLDsim78=",
  "lit.js": "sha256-jvmpXMKVVzkpkZa3mSi6ag8M1Ca4zb33vWO4B7LJ1Zw=",
  "eng.js": "sha256-7gVAg/Xjc4+zSsG9ziZSbc3aXPbn1yKSxq12kgfvzc0=",
- "hist.js": "sha256-CWHc1j6W4uRmg3gRLqS9qOklcHNFVbYCoWydHbUUNl8=",
+ "hist.js": "sha256-KsZ07QnUxyYa6v+oDIOovDYYZQGt0bKxx3V1pAO1la8=",
  "sci.js": "sha256-LrKDAMRbGyMiR3zavuMr8wbHPtO/f7iyZzcUr6c5xMw=",
  "manifest.webmanifest": "sha256-VgNEoQOJhGBBjZBsh/zpH9iL2vFRgS90+zgG7OWo35I=",
  "shrift/rubik-cyrillic-wght-normal.woff2": "sha256-NfALCRPnB4ILMkzxbgikNiOBXXeiiafP+tNGJuN0ASY=",
