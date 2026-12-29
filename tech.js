@@ -190,7 +190,7 @@ const AYVAN=v=>{const P=[[176,150],[228,150],[176,196],[228,196],[202,105]];retu
 ${P.slice(0,v.p).map(([x,y],i)=>`<g class="${v.p<6?'':'tik'}">${ROZ(x,y,i==4?.62:.74,'#ffe0a3',v.p>5?'#ffc438':'#7a4326')}</g>`).join('')}${v.p?'':'<path d="M162 150q10 8 22-4t10 22M214 180q20-8 26 10M166 200l24-10" stroke="#6d5340" stroke-width="3" fill="none"/>'}<circle cx="197" cy="182" r="3.500" fill="#ffc438"/><circle cx="207" cy="182" r="3.500" fill="#ffc438"/>
 <g fill="#8a5628"><path d="M22 40h14v192h-14zM384 40h14v192h-14z"/><path d="M14 224h30v10h-30zM376 224h30v10h-30zM16 40l13-16 13 16zM378 40l13-16 13 16z"/></g><path d="M-600 14h1600v13h-1600z" fill="#9a5a34"/><path d="M-600 27h1600" stroke="#ffc438" stroke-width="5" stroke-dasharray="9 9"/>`};
 const YARD=v=>`<path d="M-600 230h1600v80h-1600z" fill="#d6a877"/><path d="M-600 230h1600v5h-1600z" fill="#b98556"/><path d="M118 252h170l12 14h-194z" fill="#a81d42"/><path d="M126 256h154" stroke="#ffc438" stroke-width="3" stroke-dasharray="7 6"/>`;
-if(window.Scena?.D){const D=Scena.D;Scena.M.pristan??={v:D.cloud(-240,-30,1,100)+D.cloud(120,-130,1.200,125)+D.birds(-20,'#4a6f86',40),sv:'255,236,180',at:'30% 26%',p:'pux'};
+if(window.Scena?.D){const D=Scena.D;Scena.M.prichal??={v:D.cloud(-240,-30,1,100)+D.cloud(120,-130,1.200,125)+D.birds(-20,'#4a6f86',40),sv:'255,236,180',at:'30% 26%',p:'pux'};
 Scena.M.gnezdo??={v:D.cloud(-300,-50,1.100,95)+D.cloud(40,-140,.9,120)+D.cloud(320,-80,1.200,140)+D.birds(-40,'#23333a',36),sv:'255,240,190',at:'22% 24%',p:'pux'};
 Scena.M.kuznya??={v:D.lamp(96,-70,'#ffc438')+D.lamp(300,-78,'#5fbf5a'),sv:'255,150,70',at:'52% 74%',p:'iskry',m:1}}
 /* лодка на берегу: чистят, красят, лакируют, ставят парус */
@@ -220,7 +220,7 @@ const BENCH=v=>`<path d="M-600 228h1600v80h-1600z" fill="#9a5a34"/><path d="M-60
 const wall=(a,b,c)=>`<path d="M-600-600h1600v900h-1600z" fill="${a}"/><path d="M-600 206h1600v100h-1600z" fill="${b}"/>${c}`;
 function scene(o={}){Object.assign(view,o);const v=view;
 const who=`<g class="${v.happy?'hop':'live l2'}">${WHO[v.who](v.happy)}</g>`;
-if(th>1)return put(`<svg data-m="${['lesopilka','duplo','bashnya','melnica','ayvan','pristan','gnezdo','kuznya'][th-2]}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">${[FOREST,HOLLOW,HILL,MILL,AYVAN,LODKA,VYSHKA,PAROVOZ][th-2](v)}<g class="live">${CAT}</g>${who}${[FRONT,BENCH,MEADOW,STREAM,YARD,BEREG,LUG,POL][th-2](v)}</svg>`);
+if(th>1)return put(`<svg data-m="${['lesopilka','duplo','bashnya','melnica','ayvan','prichal','gnezdo','kuznya'][th-2]}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">${[FOREST,HOLLOW,HILL,MILL,AYVAN,LODKA,VYSHKA,PAROVOZ][th-2](v)}<g class="live">${CAT}</g>${who}${[FRONT,BENCH,MEADOW,STREAM,YARD,BEREG,LUG,POL][th-2](v)}</svg>`);
 put(`<svg data-m="${th?'dom':'masterskaya'}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet">`+(th?wall('#f2c9a0','#c98f62',`<path d="M-600-600h1600v806h-1600z" fill="#7fc0b4"/><path d="M-600 200h1600v8h-1600z" fill="#fffaf1"/>
 <rect x="140" y="28" width="96" height="92" rx="8" fill="#fffaf1"/><rect x="148" y="36" width="80" height="76" fill="#bfe9f2"/><path d="M148 96q22-18 42-4q18-14 38 0v20h-80z" fill="#8fc96a"/><circle cx="212" cy="54" r="10" fill="#ffc438"/><path d="M186 36h4v76h-4z" fill="#fffaf1"/>
 <rect x="252" y="30" width="104" height="30" rx="9" fill="#fffaf1"/><path d="M262 50h84" stroke="#b9ccd0" stroke-width="4" stroke-linecap="round"/><circle cx="344" cy="40" r="3" fill="#5fbf5a"/>

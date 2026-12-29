@@ -4,7 +4,7 @@
  "index.html": "sha256-vCESHf27awWS46VoMQ2IsKurHpDxZ2Q7wJtYrno1Jvg=",
  "scena.js": "sha256-aVuB6xudUJrxDd1CkXAZm4x0b4nX3weSf5IqAhLTHdg=",
  "math.js": "sha256-MpzB+LPv27TZHQuaOk0b8lc7LatSCW4N8qRAIltEj20=",
- "tech.js": "sha256-1vxs2x7fqToOtefHj096fmVk53t2c678TbqaxtKSquw=",
+ "tech.js": "sha256-9xdPZleMLisCVSceFfSnJRbqrqxEZof7ydLjLDsim78=",
  "lit.js": "sha256-iN4kS4AlcQcM4G8DZr85ycHZIBnWs+iuOYJyNjd2FiA=",
  "eng.js": "sha256-7kksQij2UdO5RBldISjo3MOygXVnkHGNZjSQdjpdO3k=",
  "hist.js": "sha256-Fctj269bJAJeHWjroGnCiUhhKt6XL6jU3lZwciioPGM=",
