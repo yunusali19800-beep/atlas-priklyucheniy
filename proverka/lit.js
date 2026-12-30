@@ -1,5 +1,5 @@
 /* Проходит все уроки литературы верными и неверными ответами. node proverka/lit.js [папка для снимков] [номера уроков с нуля, через запятую] */
-const {chromium}=require('playwright'),assert=require('assert'),path=require('path'),{start}=require('./server');const SHOTS=process.argv[2]||'',ONLY=process.argv[3]?process.argv[3].split(',').map(Number):[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14];
+const {chromium}=require('playwright'),assert=require('assert'),path=require('path'),{start}=require('./server');const SHOTS=process.argv[2]||'',ONLY=process.argv[3]?process.argv[3].split(',').map(Number):[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
 (async()=>{const {s,url}=await start(path.join(__dirname,'..')),b=await chromium.launch(),errs=[],seen=new Set();
 async function run(w,h,wrong,les,shots){const c=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',serviceWorkers:'block'}),g=await c.newPage(),n=`${w}x${h} урок ${les+1} ${wrong?'с ошибками':'без ошибок'}`;
 g.on('pageerror',e=>errs.push(n+': '+e));
@@ -43,6 +43,17 @@ if(T.t=='sink')for(const x of T.s){if(wrong)for(const v of [x[2][0],x[3][0]]){aw
 if(T.t=='most'){const c=i=>$(`[data-o="${i}"]`).click();for(const [i,x] of T.s.entries())if(!x[2]&&wrong){await c(i);await bad()}for(const [i,x] of T.s.entries())if(x[2])await c(i)}
 if(T.t=='shifr')for(const w1 of [0,1])for(const [i,x] of T.o.entries())if(!!x[1]==!!w1&&(w1||wrong)){await $(`[data-o="${i}"]`).click();if(!w1)await bad()}
 if(T.t=='lodka'){for(const i of [2,0,1]){await $(`[data-o="${i}"]`).click();await g.waitForTimeout(2050);await fits()}await tx('втроём').click();await $('.fb.ok').waitFor()}
+const oi=i=>$(`[data-o="${i}"]`).click(),all3=async(a,b=[])=>{if(wrong)for(const v of b){await tx(v).click();await bad()}await tx(a).click()};
+if(T.t=='kvart'){const pl=()=>$('#so .go').click();await pl();for(let i=0;i<2;i++){if(wrong)await pl();await $(`[data-q="${i}"]`).click();await $('[data-q="3"]').click();await pl()}await fits();await all3('научиться',['Сесть ещё','потолще'])}
+if(T.t=='uha'){if(wrong)for(let i=0;i<4;i++)await $('[data-u="0"]').click();else{await $('[data-u="0"]').click();await $('[data-u="1"]').click()}await fits();await all3('не знать меры',['Уху','Гостей'])}
+if(T.t=='dver')for(const p of T.s)await all3(p[0],[p[1][0],p[2][0]]);
+if(T.t=='klaster'){for(const [i,x] of T.o.entries())if(!x[1]&&wrong){await oi(i);await bad()}for(const [i,x] of T.o.entries())if(x[1])await oi(i)}
+if(T.t=='sad18')for(const x of T.s){await $('.zvb').click();await all3(x[0],x[2])}
+if(T.t=='royal'){const rdy=()=>g.waitForFunction(()=>!document.querySelector('.klv button').disabled);await rdy();if(wrong){await $(`[data-q="${(T.s[0]+1)%5}"]`).click();await bad();await $('.zvb').click();await rdy()}for(const i of T.s)await $(`[data-q="${i}"]`).click()}
+if(T.t=='ton')for(const x of T.s){await $('.zvb').click();await all3(x.a,x.o.filter(o=>o!=x.a))}
+if(T.t=='kurs')for(const x of T.s){if(wrong)for(const d of ['s','yu','v','z'])if(d!=x[0]){await $(`[data-k="${d}"]`).click();await bad()}await $(`[data-k="${x[0]}"]`).click()}
+if(T.t=='bereg'){for(const i of [2,0,3,1])await $(`[data-u="${i}"]`).click();await fits();await all3('Африка',['Америка','остров'])}
+if(T.t=='meh'||T.t=='svody'||T.t=='kolok')for(let i=0;i<(T.t=='kolok'?5:4);i++){if(wrong)for(let j=T.t=='kolok'?4:3;j>i;j--){await oi(j);await bad()}await oi(i)}
 if(T.t=='paint'){const o=v=>$('.chips button').filter({hasText:new RegExp('^'+v.toLowerCase()+'$')});if(wrong)for(const x of T.no){await o(x[0]).click();await bad()}for(const x of Object.values(T.k))await o(x[0]).click()}
 if(T.t=='kazan')for(const [j,p] of T.p.entries()){if(wrong)for(const [i,v] of T.g.entries())if(v!=p[1]&&!T.p.slice(0,j).some(x=>x[1]==v)){await $(`[data-g="${i}"]`).click();await bad()}await $(`[data-g="${T.g.indexOf(p[1])}"]`).click()}
 if(T.t=='coin')for(const i of [0,1,2])await $(`[data-m="${i}"]`).click();
